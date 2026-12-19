@@ -6,6 +6,9 @@ import { EXPORT_APP_ID, useStore } from '../store';
 export function Header({ notify }: { notify: (msg: string, kind?: 'info' | 'error') => void }) {
   const requirementId = useStore((s) => s.requirementId);
   const showSeasonal = useStore((s) => s.showSeasonal);
+  const hiddenSeasonal = useStore((s) =>
+    SEMESTERS.filter((d) => d.seasonal).reduce((n, d) => n + (s.semesters[d.key]?.courses.length ?? 0), 0),
+  );
   const setRequirement = useStore((s) => s.setRequirement);
   const admissionYear = useStore((s) => s.admissionYear);
   const setAdmissionYear = useStore((s) => s.setAdmissionYear);
@@ -100,6 +103,11 @@ export function Header({ notify }: { notify: (msg: string, kind?: 'info' | 'erro
         <label className="toggle">
           <input type="checkbox" checked={showSeasonal} onChange={(e) => setShowSeasonal(e.target.checked)} />
           <span>계절학기</span>
+          {!showSeasonal && hiddenSeasonal > 0 && (
+            <span className="muted" title="계절학기를 켜면 다시 계산에 들어가요">
+              (과목 {hiddenSeasonal}개 계산 제외)
+            </span>
+          )}
         </label>
         <div className="btn-group">
           <button className="btn" onClick={handleExport}>

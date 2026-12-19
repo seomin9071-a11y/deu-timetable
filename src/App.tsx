@@ -20,7 +20,14 @@ import { MobileNav } from './components/MobileNav';
 type Toast = { msg: string; kind: 'info' | 'error'; id: number };
 
 export default function App() {
-  const semesters = useStore((s) => s.semesters);
+  const allSemesters = useStore((s) => s.semesters);
+  const showSeasonal = useStore((s) => s.showSeasonal);
+  // 계절학기 표시를 끄면 그 학기 과목은 학점 계산·담기 검사에서 빠져요 (데이터는 그대로 남아요)
+  const semesters = useMemo(() => {
+    if (showSeasonal) return allSemesters;
+    const seasonal = new Set(SEMESTERS.filter((s) => s.seasonal).map((s) => s.key));
+    return Object.fromEntries(Object.entries(allSemesters).filter(([k]) => !seasonal.has(k)));
+  }, [allSemesters, showSeasonal]);
   const activeKey = useStore((s) => s.activeSemester);
   const requirementId = useStore((s) => s.requirementId);
   const admissionYear = useStore((s) => s.admissionYear);
