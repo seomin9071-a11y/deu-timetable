@@ -192,4 +192,6 @@ export interface Requirement {
   axMicrodegree?: AxMicrodegree;
   /** 직전 정규학기 평점에 따른 최대 신청학점 (minGpa 높은 순으로 첫 번째로 맞는 것) */
   creditLimitByGpa?: { minGpa: number; max: number; /** 직전 학기 최소 이수학점 */ minCredits?: number }[];
+  /** 1년(학년)에 1과목만 신청할 수 있는 이수구분 (예: 자율교양) */
+  onePerYear?: string[];
 }

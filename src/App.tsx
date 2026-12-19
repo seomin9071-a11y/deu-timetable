@@ -55,7 +55,14 @@ export default function App() {
   }, []);
 
   const tryAdd = (course: Course, source: PlannedCourse['source']): boolean => {
-    const chk = checkCourse(course, sem.key, semesters);
+    const chk = checkCourse(course, sem.key, semesters, req.onePerYear);
+    if (chk.yearLimit) {
+      notify(
+        `자율교양은 1년에 1과목만 들을 수 있어요. ${findSemester(chk.yearLimit.semKey).label}에 ${chk.yearLimit.course.name}을(를) 담았어요.`,
+        'error',
+      );
+      return false;
+    }
     if (chk.added) {
       notify('이미 담은 과목이에요.', 'error');
       return false;

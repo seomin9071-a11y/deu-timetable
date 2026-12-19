@@ -14,6 +14,10 @@ export interface CategoryProgress extends Amount {
   /** 다른 그룹 초과분으로 채운 경우 내역 (예: 일반선택 과목 3 · 교양 초과 2) */
   parts?: { label: string; credits: number }[];
   description?: string[];
+  /** 영역별 학점 (균형교양처럼 영역 조건이 있는 이수구분) */
+  areas?: (Amount & { area: string })[];
+  /** 학년마다 1과목만 신청 가능한 이수구분 (자율교양): 학년별로 담은 과목 */
+  perYear?: { year: number; name: string; done: boolean }[];
 }
 
 export interface RequiredStatus {
@@ -26,6 +30,8 @@ export interface RequiredStatus {
 export interface AreaRuleStatus {
   id: string;
   name: string;
+  /** 영역 조건이 붙는 이수구분 (예: BALANCE). 과목 목록으로 정한 조건이면 없음 */
+  category?: string;
   minCount: number;
   done: number;
   planned: number;
@@ -185,8 +191,36 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
       if (d) done++;
       else planned++;
     }
-    return { id: rule.id, name: rule.name, minCount: rule.minCount, done, planned };
+    return { id: rule.id, name: rule.name, category: rule.codes ? undefined : rule.category, minCount: rule.minCount, done, planned };
   });
+
+  // 영역 조건이 있는 이수구분은 영역별 학점도 계산
+  const areaCats = new Set(areaRules.map((r) => r.category).filter(Boolean) as string[]);
+  for (const id of areaCats) {
+    const cat = byId.get(id);
+    if (!cat) continue;
+    const by = new Map<string, Amount>();
+    for (const { c, done: d } of chosen.values()) {
+      if (c.category !== id || (d && isFailed(c.grade)) || fillTarget.has(c.code)) continue;
+      const key = c.area || '영역 미지정';
+      const a = by.get(key) ?? { done: 0, planned: 0 };
+      a[d ? 'done' : 'planned'] += c.credits;
+      by.set(key, a);
+    }
+    cat.areas = [...by.entries()]
+      .map(([area, a]) => ({ area, ...a }))
+      .sort((a, b) => a.area.localeCompare(b.area, 'ko'));
+  }
+
+  // 1년(학년)에 1과목만 신청할 수 있는 이수구분
+  for (const id of req.onePerYear ?? []) {
+    const cat = byId.get(id);
+    if (!cat) continue;
+    cat.perYear = [...chosen.values()]
+      .filter(({ c, done: d }) => c.category === id && !(d && isFailed(c.grade)))
+      .map(({ c, done: d, sem }) => ({ year: sem.year, name: c.name, done: d }))
+      .sort((a, b) => a.year - b.year);
+  }
 
   return {
     total: { ...total, min: req.totalCredits },

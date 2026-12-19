@@ -61,6 +61,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
   const [buildingPick, setBuilding] = useSessionState('building', 'ALL');
   const [hideBlocked, setHideBlocked] = useSessionState('hideBlocked', false);
   const axCodes = useMemo(() => new Set(findRequirement(requirementId).axMicrodegree?.codes ?? []), [requirementId]);
+  const onePerYear = useMemo(() => findRequirement(requirementId).onePerYear ?? [], [requirementId]);
 
   const effectiveSource: Source = source === 'catalog' && !catalog ? 'curriculum' : source;
   const baseCourses = useMemo(
@@ -124,11 +125,14 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
           return false;
         return true;
       })
-      .map((c) => ({ c, chk: checkCourse(c, sem.key, semesters) }))
-      // 숨기기: 시간이 겹치거나 같은 과목이 이미 이 학기에 있거나, 이수 완료 학기에서 이미 들은 과목
+      .map((c) => ({ c, chk: checkCourse(c, sem.key, semesters, onePerYear) }))
+      // 숨기기: 시간이 겹치거나 같은 과목이 이미 이 학기에 있거나, 이수 완료 학기에서 이미 들은 과목,
+      // 같은 학년에 자율교양을 이미 담은 경우
       .filter(
         ({ chk }) =>
-          !hideBlocked || chk.added || (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length),
+          !hideBlocked ||
+          chk.added ||
+          (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length && !chk.yearLimit),
       )
       .sort(
         (a, b) =>
@@ -138,7 +142,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
           a.c.name.localeCompare(b.c.name, 'ko') ||
           a.c.section.localeCompare(b.c.section),
       );
-  }, [effectiveSource, baseCourses, wantTerm, sem, q, cat, area, year, day, dept, building, hideBlocked, semesters]);
+  }, [effectiveSource, baseCourses, wantTerm, sem, q, cat, area, year, day, dept, building, hideBlocked, semesters, onePerYear]);
 
   const shown = items.slice(0, 300);
 
@@ -266,7 +270,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
       </div>
       <ul className="course-list">
         {shown.map(({ c, chk }) => {
-          const blocked = !chk.added && (chk.conflicts.length > 0 || !!chk.otherSection);
+          const blocked = !chk.added && (chk.conflicts.length > 0 || !!chk.otherSection || !!chk.yearLimit);
           const rooms = roomsOf(c.slots);
           return (
             <li
@@ -303,6 +307,11 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
                     <span className="flag flag-red">겹침: {chk.conflicts.map((x) => x.name).join(', ')}</span>
                   )}
                   {chk.otherSection && !chk.added && <span className="flag flag-red">이미 담음</span>}
+                  {chk.yearLimit && !chk.added && (
+                    <span className="flag flag-red">
+                      자율교양 1년 1과목 · {findSemester(chk.yearLimit.semKey).label}에 {chk.yearLimit.course.name}
+                    </span>
+                  )}
                   {chk.completedIn.length > 0 && (
                     <span className="flag flag-green">
                       {chk.completedIn.map((k) => findSemester(k).label).join(', ')} 이수

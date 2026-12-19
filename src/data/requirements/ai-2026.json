@@ -5,6 +5,7 @@
   "totalCredits": 130,
   "maxCreditsPerSemester": 20,
   "creditLimitByGpa": [{ "minGpa": 4.3, "minCredits": 15, "max": 23 }],
+  "onePerYear": ["AUTO"],
   "minCreditsPerSemester": 16,
   "maxCreditsSeasonal": 6,
   "creditsExcludedFromLimit": ["100143", "100144", "100145", "100146", "100147", "100148", "100149", "100150"],
