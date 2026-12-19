@@ -1,6 +1,7 @@
 import type { Course, PlannedCourse, Requirement, SemesterPlan } from '../types';
 import { SEMESTERS } from '../data';
 import { coursesOverlap } from './time';
+import { isFailed } from './grades';
 
 export interface CourseCheck {
   /** 이 학기에 이미 같은 분반이 들어 있음 */
@@ -11,6 +12,8 @@ export interface CourseCheck {
   conflicts: PlannedCourse[];
   /** 다른 학기에서 이미 담은 경우 그 학기 key 목록 */
   takenIn: string[];
+  /** 그중 '이수 완료' 학기에서 이수한 학기 key 목록 (F·NP는 다시 들어야 해서 제외) */
+  completedIn: string[];
 }
 
 export function checkCourse(
@@ -25,7 +28,11 @@ export function checkCourse(
   const takenIn = SEMESTERS.filter(
     (s) => s.key !== semKey && semesters[s.key]?.courses.some((c) => c.code === course.code),
   ).map((s) => s.key);
-  return { added, otherSection, conflicts, takenIn };
+  const completedIn = takenIn.filter((k) => {
+    const p = semesters[k];
+    return p?.status === 'done' && p.courses.some((c) => c.code === course.code && !isFailed(c.grade));
+  });
+  return { added, otherSection, conflicts, takenIn, completedIn };
 }
 
 export const semesterCredits = (plan: SemesterPlan | undefined) =>

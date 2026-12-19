@@ -125,7 +125,11 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
         return true;
       })
       .map((c) => ({ c, chk: checkCourse(c, sem.key, semesters) }))
-      .filter(({ chk }) => !hideBlocked || chk.added || (!chk.conflicts.length && !chk.otherSection))
+      // 숨기기: 시간이 겹치거나 같은 과목이 이미 이 학기에 있거나, 이수 완료 학기에서 이미 들은 과목
+      .filter(
+        ({ chk }) =>
+          !hideBlocked || chk.added || (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length),
+      )
       .sort(
         (a, b) =>
           Number(a.c.dept === GENERAL_DEPT) - Number(b.c.dept === GENERAL_DEPT) ||
@@ -253,7 +257,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
         )}
         <label className="toggle small">
           <input type="checkbox" checked={hideBlocked} onChange={(e) => setHideBlocked(e.target.checked)} />
-          <span>담을 수 없는 과목 숨기기</span>
+          <span>담을 수 없거나 이미 들은 과목 숨기기</span>
         </label>
       </div>
 
@@ -299,8 +303,19 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
                     <span className="flag flag-red">겹침: {chk.conflicts.map((x) => x.name).join(', ')}</span>
                   )}
                   {chk.otherSection && !chk.added && <span className="flag flag-red">이미 담음</span>}
-                  {chk.takenIn.length > 0 && (
-                    <span className="flag flag-amber">{chk.takenIn.map((k) => findSemester(k).label).join(', ')}에 담음</span>
+                  {chk.completedIn.length > 0 && (
+                    <span className="flag flag-green">
+                      {chk.completedIn.map((k) => findSemester(k).label).join(', ')} 이수
+                    </span>
+                  )}
+                  {chk.takenIn.length > chk.completedIn.length && (
+                    <span className="flag flag-amber">
+                      {chk.takenIn
+                        .filter((k) => !chk.completedIn.includes(k))
+                        .map((k) => findSemester(k).label)
+                        .join(', ')}
+                      에 담음
+                    </span>
                   )}
                   {effectiveSource === 'curriculum' && catalogCodes.has(c.code) && (
                     <span className="flag flag-blue">개설강좌 있음</span>
