@@ -1,0 +1,3236 @@
+{
+ "id": "deu-2026",
+ "label": "2026학년도 교육과정 (편람 기준)",
+ "source": "2026학년도 교육과정 편람 (교양과정 p.14~23, 인공지능학과 p.168)",
+ "courses": [
+  {
+   "code": "100143",
+   "name": "지도교수멘토링Ⅰ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 1,
+   "term": 1
+  },
+  {
+   "code": "100144",
+   "name": "지도교수멘토링Ⅱ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 1,
+   "term": 2
+  },
+  {
+   "code": "100168",
+   "name": "프로젝트와기업가정신",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": 1
+  },
+  {
+   "code": "100169",
+   "name": "프로젝트와디자인씽킹",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": 2
+  },
+  {
+   "code": "100108",
+   "name": "기본영어",
+   "credits": 2,
+   "category": "COMMON",
+   "year": 1,
+   "term": null,
+   "note": "인공지능학과 1학기 / 자유전공 2학기"
+  },
+  {
+   "code": "100030",
+   "name": "영어회화",
+   "credits": 2,
+   "category": "COMMON",
+   "year": 1,
+   "term": null,
+   "note": "인공지능학과 2학기 / 자유전공 1학기"
+  },
+  {
+   "code": "100167",
+   "name": "AI시대의사고와표현",
+   "credits": 2,
+   "category": "COMMON",
+   "year": 1,
+   "term": null,
+   "note": "인공지능학과 1학기 / 자유전공 2학기"
+  },
+  {
+   "code": "100166",
+   "name": "AI와디지털의인문학",
+   "credits": 2,
+   "category": "COMMON",
+   "year": 1,
+   "term": null,
+   "note": "인공지능학과 2학기 / 자유전공 1학기"
+  },
+  {
+   "code": "100158",
+   "name": "콜라보인성과지속가능발전",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": null
+  },
+  {
+   "code": "100171",
+   "name": "AI리터러시",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": null
+  },
+  {
+   "code": "100139",
+   "name": "생애및진로설계",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": 2
+  },
+  {
+   "code": "100137",
+   "name": "소프트웨어(코딩)",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": 2,
+   "note": "인공지능학과 입학생"
+  },
+  {
+   "code": "100136",
+   "name": "소프트웨어(이해)",
+   "credits": 1,
+   "category": "COMMON",
+   "year": 1,
+   "term": 1,
+   "note": "자유전공 입학생"
+  },
+  {
+   "code": "100145",
+   "name": "지도교수멘토링Ⅲ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 2,
+   "term": 1
+  },
+  {
+   "code": "100146",
+   "name": "지도교수멘토링Ⅳ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 2,
+   "term": 2
+  },
+  {
+   "code": "100172",
+   "name": "디지털시대의슬로리딩",
+   "credits": 2,
+   "category": "COMMON",
+   "year": 2,
+   "term": 2
+  },
+  {
+   "code": "100147",
+   "name": "지도교수멘토링Ⅴ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 3,
+   "term": 1
+  },
+  {
+   "code": "100148",
+   "name": "지도교수멘토링Ⅵ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 3,
+   "term": 2
+  },
+  {
+   "code": "100149",
+   "name": "지도교수멘토링Ⅶ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 4,
+   "term": 1
+  },
+  {
+   "code": "100150",
+   "name": "지도교수멘토링Ⅷ",
+   "credits": 0.25,
+   "category": "COMMON",
+   "year": 4,
+   "term": 2
+  },
+  {
+   "code": "300264",
+   "name": "경영학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "902089",
+   "name": "경제학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300265",
+   "name": "교육학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300266",
+   "name": "매스커뮤니케이션의이해",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300028",
+   "name": "문학개론",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "400232",
+   "name": "법학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300269",
+   "name": "사회학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "201061",
+   "name": "소통과협력",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300270",
+   "name": "스포츠과학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300271",
+   "name": "심리학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300272",
+   "name": "역사학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "400919",
+   "name": "정치학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300284",
+   "name": "진로탐색세미나",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300278",
+   "name": "철학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "300280",
+   "name": "통계적사고",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "1영역(인문사회)"
+  },
+  {
+   "code": "504694",
+   "name": "CAD/CAM",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300129",
+   "name": "기초수학",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300267",
+   "name": "미적분학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300283",
+   "name": "온라인협업",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300273",
+   "name": "운동물리학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300274",
+   "name": "일반물리학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300275",
+   "name": "일반생명과학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300276",
+   "name": "일반화학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300277",
+   "name": "제조산업융합개론",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "400506",
+   "name": "컴퓨터개론",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300279",
+   "name": "컴퓨터활용입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300281",
+   "name": "프로그래밍언어입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "509234",
+   "name": "확률및통계입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "2영역(자연)"
+  },
+  {
+   "code": "300282",
+   "name": "Media Information Literacy",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)"
+  },
+  {
+   "code": "900353",
+   "name": "기초일본어",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)"
+  },
+  {
+   "code": "400140",
+   "name": "기초중국어",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)"
+  },
+  {
+   "code": "300268",
+   "name": "미학입문",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)"
+  },
+  {
+   "code": "200327",
+   "name": "한문의이해",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)"
+  },
+  {
+   "code": "300285",
+   "name": "VIBE코딩의이해와실습",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "300286",
+   "name": "고전으로읽는AI",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "300287",
+   "name": "데이터로읽는AI",
+   "credits": 3,
+   "category": "SERIES",
+   "year": 1,
+   "term": null,
+   "area": "공통영역(문해심화)",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "200829",
+   "name": "감성심리학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201130",
+   "name": "그럼에도불구하고가족",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200835",
+   "name": "글로벌영어와문화의사회언어학적이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201170",
+   "name": "노화의학연구방법론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201081",
+   "name": "다이어트와식생활",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200838",
+   "name": "대중음악의역사와문화",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201077",
+   "name": "동양의지혜로세상읽기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201004",
+   "name": "동의글로벌인성",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200696",
+   "name": "라이프스타일과색채",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200841",
+   "name": "멘토인문학강의",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200091",
+   "name": "문학과인생",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200805",
+   "name": "뮤지컬과음악의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "400623",
+   "name": "발달심리학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200850",
+   "name": "부산지역근현대사의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201007",
+   "name": "산업과색채의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201171",
+   "name": "생활속의한의학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200855",
+   "name": "서양문명과음악",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200856",
+   "name": "성과사랑의인문학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200863",
+   "name": "스포츠로소통하기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201010",
+   "name": "스포츠블루오션전략을통한스포노믹스",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "800069",
+   "name": "스포츠와건강",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201129",
+   "name": "시로읽는나와세계",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200866",
+   "name": "신화와종교",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "401962",
+   "name": "심리학의원리",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200867",
+   "name": "아름다움의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201014",
+   "name": "웰니스면역과운동",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200873",
+   "name": "융합창의력개발과디자인적사고",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200876",
+   "name": "이야기와인간과나",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200879",
+   "name": "일본문화의이해와한국문화",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200882",
+   "name": "재미있는중국한시이야기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201117",
+   "name": "직업기초능력",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201103",
+   "name": "창의적비전과심리학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201035",
+   "name": "콜라보합창",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200894",
+   "name": "표현자유의역사",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200655",
+   "name": "한국문화와역사",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "401961",
+   "name": "한의인간경영",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201037",
+   "name": "행복에이르는지혜",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200900",
+   "name": "현대미술산책",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "201016",
+   "name": "현대사회와명상",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200776",
+   "name": "현대사회와철학상담",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200846",
+   "name": "현대중국인의철학과삶",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "1영역"
+  },
+  {
+   "code": "200883",
+   "name": "21C신사회문제와웰빙",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200823",
+   "name": "21세기글로벌경제",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200858",
+   "name": "SNS의이해와마케팅활용",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201178",
+   "name": "글로벌마케팅의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200834",
+   "name": "글로벌시대의경영학산책",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200784",
+   "name": "기업과회계정보",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201027",
+   "name": "노동을위한법률",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201080",
+   "name": "다문화교육의이해와실천",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201028",
+   "name": "다양성과사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200840",
+   "name": "매스미디어와디지털사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "400198",
+   "name": "매스컴과사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "400205",
+   "name": "무역학원론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200676",
+   "name": "미래경영의길잡이",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201181",
+   "name": "바른경제와지속가능경영",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200106",
+   "name": "발명특허의세계",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201155",
+   "name": "범죄에관한진실과오해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200851",
+   "name": "비합리적소비의심리",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200762",
+   "name": "사이버범죄의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201150",
+   "name": "사회봉사이해와실천",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201182",
+   "name": "산업과안전",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200857",
+   "name": "세계의트렌드와미래문화",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201030",
+   "name": "수학을통해본사이버세상과범죄",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201009",
+   "name": "스마트경영과e비즈니스",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201008",
+   "name": "스마트한생활과경제",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201078",
+   "name": "스타트업을위한창의적사고",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201118",
+   "name": "스포츠와정치의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201149",
+   "name": "신나는통일과지구촌이야기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201119",
+   "name": "영화로읽는세계정치",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "502673",
+   "name": "외식산업론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201033",
+   "name": "웰빙식생활관리",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200872",
+   "name": "유통물류의기초",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200878",
+   "name": "인터넷과법률",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "502973",
+   "name": "인터넷마케팅",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201189",
+   "name": "임대주택제도의변화",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201034",
+   "name": "재미있는스토리텔링의법칙",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201154",
+   "name": "주얼리디자인기초",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200886",
+   "name": "지식재산권개론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200887",
+   "name": "창업가정신과비즈니스모델",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200896",
+   "name": "학교안전지도사개론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201157",
+   "name": "학술적사고와표현",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201156",
+   "name": "한국문화의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201113",
+   "name": "한국어말하기전략",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "201000",
+   "name": "현대스포츠사회현상읽기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200902",
+   "name": "현대자본주의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "2영역"
+  },
+  {
+   "code": "200831",
+   "name": "경영경제속기초수학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200832",
+   "name": "과학과인문학의만남",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201133",
+   "name": "과학어디에쓰지?",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201132",
+   "name": "노벨수상과과학발견",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201021",
+   "name": "범죄현장에서과학의발견",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200753",
+   "name": "사회생물학적인간탐구",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200853",
+   "name": "생명의시작과진화그리고인류",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200669",
+   "name": "생활속의물리학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200142",
+   "name": "생활속의수리",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201002",
+   "name": "생활속의통계이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201153",
+   "name": "생활속화학이야기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200786",
+   "name": "수학산책",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200861",
+   "name": "수학콘서트",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201031",
+   "name": "숲길걷기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200864",
+   "name": "스포츠와과학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201183",
+   "name": "식품속미생물이야기",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200800",
+   "name": "영화속의생명공학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200877",
+   "name": "인간과피복환경",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "510886",
+   "name": "현대본초약리학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "200903",
+   "name": "환경과방사능",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역"
+  },
+  {
+   "code": "201024",
+   "name": "3D입체음향",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201172",
+   "name": "AI소프트웨어와나의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201173",
+   "name": "AI시대의기술창업",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201185",
+   "name": "AI시대의수리통계적사고",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201026",
+   "name": "AI와미래사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201174",
+   "name": "AI와함께하는과학탐구",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201175",
+   "name": "AI통계인문학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200825",
+   "name": "ICT기반의창조경제",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200827",
+   "name": "IT세상의미래사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201176",
+   "name": "MBTI와AI의융합",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201151",
+   "name": "교양파이썬",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201177",
+   "name": "국제개발소프트웨어",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201179",
+   "name": "데이터로보는지역사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201135",
+   "name": "디지털기술의이해및활용",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201082",
+   "name": "딥러닝수학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201097",
+   "name": "로블록스메타버스게임제작",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201109",
+   "name": "메타버스를위한디지털트윈",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201110",
+   "name": "메타버스와가상경제",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201111",
+   "name": "메타버스와인간발달",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201112",
+   "name": "메타버스크리에이터",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200844",
+   "name": "문화기술과디지털콘텐츠",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201083",
+   "name": "뷰프로슈머",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201134",
+   "name": "생성형의료AI",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201107",
+   "name": "소프트웨어와컴퓨팅사고",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200868",
+   "name": "알기쉬운영상정보장치",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201184",
+   "name": "엑셀기반통계와데이터과학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200870",
+   "name": "웹세계에대한기반체계",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "506064",
+   "name": "유비쿼터스컴퓨팅",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201169",
+   "name": "의학프로그래밍기초",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201127",
+   "name": "인공지능속수학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201116",
+   "name": "재미있는스마트영상과표현",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200248",
+   "name": "정보통신과미래사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201190",
+   "name": "지능형지구와미래",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201064",
+   "name": "지속가능한포스트AI의힘",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200891",
+   "name": "컴퓨터로여는세계",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201192",
+   "name": "코딩으로푸는수학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201193",
+   "name": "프로그래밍언어의진화와AI혁명",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "201194",
+   "name": "피지컬AI와AGI기술의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역"
+  },
+  {
+   "code": "200508",
+   "name": "국가안보론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201022",
+   "name": "리더십",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "200509",
+   "name": "무기체계론",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201070",
+   "name": "부산의사회와문화Ⅰ",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201071",
+   "name": "부산의사회와문화Ⅱ",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "200482",
+   "name": "전쟁사",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201128",
+   "name": "콜라보인성의실천",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201072",
+   "name": "한국사회",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201158",
+   "name": "학습전략과자기주도학습",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201074",
+   "name": "3D프린팅을위한모델링",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201075",
+   "name": "감성스토리두잉",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201152",
+   "name": "글로컬문화유산",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201065",
+   "name": "디자인씽킹의이해와적용",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201180",
+   "name": "로컬케어인류의모험",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201058",
+   "name": "마을르네상스",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201066",
+   "name": "미디어사진학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201056",
+   "name": "스피치트레이닝",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "200954",
+   "name": "여행의기술",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201059",
+   "name": "영상콘텐츠의이해와제작",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201137",
+   "name": "인권감수성과실천",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201186",
+   "name": "일잘러의관계관리법",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201187",
+   "name": "일잘러의자기설계법",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201188",
+   "name": "일잘러의조직적응법",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201073",
+   "name": "지구인을위한AX바데메쿰",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201191",
+   "name": "지역사회와시퀀스포토",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "201057",
+   "name": "콜라보체험활동",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "800093",
+   "name": "팀학습의이해",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 2,
+   "term": null,
+   "area": "공통영역"
+  },
+  {
+   "code": "200836",
+   "name": "금융보험수학",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "3영역",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "201200",
+   "name": "나를지키는생활법률",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "공통영역",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "201203",
+   "name": "AI기반창의적표현",
+   "credits": 2,
+   "category": "BALANCE",
+   "year": 1,
+   "term": null,
+   "area": "4영역",
+   "note": "2026 편람 이후 신설 과목 (DAP 영역별 교과목 조회 기준). 학점은 같은 이수구분 기준 추정"
+  },
+  {
+   "code": "201091",
+   "name": "2030세대를위한부동산첫걸음",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200712",
+   "name": "IT융합과학과창의적인생활",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201038",
+   "name": "KOREA&FTA",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201122",
+   "name": "PPT그라비타스의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201195",
+   "name": "SF로떠나는미래사회",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200636",
+   "name": "건강생활과스포츠",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200906",
+   "name": "게임이론과전략적사고의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200907",
+   "name": "공무원수험영어가이드",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201094",
+   "name": "공식으로풀어내는세상이야기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201160",
+   "name": "관광과사회적이슈",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201125",
+   "name": "광고로보는세상",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201096",
+   "name": "교양골프",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200908",
+   "name": "교양농구",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200912",
+   "name": "글로벌경영시대무역창업의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200913",
+   "name": "글로벌경영시대취업물류따라잡기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201196",
+   "name": "글로컬관광상품과부산나무",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201087",
+   "name": "글로컬독일어",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201089",
+   "name": "기록유산으로본문화코드",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201067",
+   "name": "노인을위한나라",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200915",
+   "name": "다문화의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200916",
+   "name": "대학생의행복한삶의열쇠찾기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201142",
+   "name": "데이터분석및활용",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201145",
+   "name": "드라마한국어",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201165",
+   "name": "디자인과AI기술의공존",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201104",
+   "name": "디자인의의미와원리",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201099",
+   "name": "로블록스메타버스제작과인디창업",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201092",
+   "name": "문화와예술로이해하는회계",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200925",
+   "name": "문화코드로읽는일본이야기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201148",
+   "name": "미래직업과진로설계",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201043",
+   "name": "바이러스와인류의전쟁",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "100105",
+   "name": "부산과세계",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201121",
+   "name": "뷰파인더속역사",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "100077",
+   "name": "비즈니스중국어",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200763",
+   "name": "산업생태계의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201163",
+   "name": "생애주기별자산관리법",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200721",
+   "name": "생활과세금",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200698",
+   "name": "생활디자인과문화",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200935",
+   "name": "생활속의부동산과증권",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201162",
+   "name": "생활속의알고리즘",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200936",
+   "name": "생활안전개론",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200732",
+   "name": "생활중국어",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201100",
+   "name": "성격으로읽는심리학",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201139",
+   "name": "세계화와스마트비즈니스",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200940",
+   "name": "소자본창업경영",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201023",
+   "name": "소통과젠더",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201044",
+   "name": "소통을위한대화법",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201166",
+   "name": "스포츠투어리즘과스포노믹스",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201090",
+   "name": "슬기로운부모생활",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200756",
+   "name": "실전창업과성공전략",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201138",
+   "name": "아시아대중문화와한류",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201164",
+   "name": "아이패드디지털드로잉",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200955",
+   "name": "영화로읽는중국근현대사",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200957",
+   "name": "영화속의과학이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201068",
+   "name": "올바른소통을위한한글맞춤법과표준어",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200960",
+   "name": "와인문화및환대산업",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200961",
+   "name": "원아시아공동체론",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200964",
+   "name": "융복합적사고와실천",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201101",
+   "name": "인간관계심리학",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201095",
+   "name": "인공지능기초기술과미래생활",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200972",
+   "name": "일본어능력평가시험",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200733",
+   "name": "자기계발과진로탐색",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201047",
+   "name": "전통식의약",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201048",
+   "name": "절세를위한세법",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201167",
+   "name": "정부로보는부산이야기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201197",
+   "name": "주제로보는지난100년우리역사",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200976",
+   "name": "지구환경과지속가능발전",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201159",
+   "name": "지역문화와관광그리고스마트관광기술",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201198",
+   "name": "직접가보는부산역사여행",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200979",
+   "name": "창업을위한법률",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201147",
+   "name": "창업전략티칭",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201088",
+   "name": "철학적심리학",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201126",
+   "name": "철학카페에서영화읽기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201049",
+   "name": "축구와월드컵",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200983",
+   "name": "친환경주거시설에대한이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200986",
+   "name": "커리어의사소통및문제해결능력",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200987",
+   "name": "커리어자기개발및조직이해능력",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200988",
+   "name": "커리어자원관리및수리능력",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201069",
+   "name": "토익",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201124",
+   "name": "특허출원의실전",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201050",
+   "name": "포스트휴먼의이해",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201051",
+   "name": "피부와화장품",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200992",
+   "name": "한국인의법과생활",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200702",
+   "name": "한국현대사산책",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201053",
+   "name": "합창과보컬트레이닝",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201054",
+   "name": "해녀문화유산과부산",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201141",
+   "name": "행복맛보기",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200994",
+   "name": "행복한인생설계재무설계",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "510057",
+   "name": "헐리우드영화와미국문화코드",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "509063",
+   "name": "현대생활과체육",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "200808",
+   "name": "현대인의웰니스와생활스포츠",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201123",
+   "name": "호모루덴스행성의커리어알고리즘",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201086",
+   "name": "한국문화",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201084",
+   "name": "한국에서만나는세계Ⅰ",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201085",
+   "name": "한국에서만나는세계Ⅱ",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201146",
+   "name": "한국의범죄예방과안전문화",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 2,
+   "term": null
+  },
+  {
+   "code": "201055",
+   "name": "글로벌소양과해외취업전략",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "200914",
+   "name": "기업채용직무적성특강",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "200953",
+   "name": "여대생취업실천전략",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "200973",
+   "name": "자기분석과경력관리",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "200769",
+   "name": "지역기업탐색과취업전략",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "201199",
+   "name": "필드클래스(주)아이큐랩",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 3,
+   "term": null
+  },
+  {
+   "code": "200949",
+   "name": "실전입사전략",
+   "credits": 2,
+   "category": "AUTO",
+   "year": 4,
+   "term": null
+  },
+  {
+   "code": "201106",
+   "name": "Python프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "503916",
+   "name": "컴퓨터프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "402043",
+   "name": "게임개발입문(Godot)",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "400725",
+   "name": "게임스토리텔링",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511901",
+   "name": "고급Python프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "402142",
+   "name": "고급컴퓨터프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "401473",
+   "name": "웹활용및실습",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "400346",
+   "name": "이산수학",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "401892",
+   "name": "인공지능기초",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "400522",
+   "name": "컴퓨터프로그래밍Ⅱ",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "402054",
+   "name": "컴퓨터프로그래밍응용",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 1,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "503125",
+   "name": "자료구조",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 2,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511548",
+   "name": "머신러닝(키스톤디자인)",
+   "credits": 3,
+   "category": "MAJOR_REQ",
+   "year": 2,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "500111",
+   "name": "객체지향프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "500891",
+   "name": "데이터베이스",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "401891",
+   "name": "데이터사이언스입문",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "501977",
+   "name": "선형대수학",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "509772",
+   "name": "서비스디자인",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "506104",
+   "name": "임베디드소프트웨어",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "510942",
+   "name": "자바스크립트프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "504597",
+   "name": "확률및통계",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 2,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "500890",
+   "name": "데이터마이닝",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511186",
+   "name": "데이터이론및분석",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511549",
+   "name": "딥러닝(키스톤디자인)",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "506628",
+   "name": "모바일프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "503148",
+   "name": "자연어처리",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "503884",
+   "name": "컴퓨터네트워크",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "509754",
+   "name": "사물인터넷",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511555",
+   "name": "생성형AI(키스톤디자인)",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "502439",
+   "name": "알고리즘",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "502591",
+   "name": "영상처리",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "510935",
+   "name": "오픈소스프로젝트",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "502714",
+   "name": "웹프로그래밍",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 3,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "510723",
+   "name": "강화학습",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "509652",
+   "name": "데이터시각화",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511550",
+   "name": "캡스톤디자인(인공지능)",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511187",
+   "name": "클라우드",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 1,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "510725",
+   "name": "빅데이터",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "510726",
+   "name": "인공지능세미나",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 2,
+   "dept": "인공지능학과"
+  },
+  {
+   "code": "511551",
+   "name": "캡스톤디자인(인공지능융합)",
+   "credits": 3,
+   "category": "MAJOR_ELEC",
+   "year": 4,
+   "term": 2,
+   "dept": "인공지능학과"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+import { useCallback, useMemo, useRef, useState } from 'react';
+import type { Course, PlannedCourse } from './types';
+import { CATALOGS, applyTrack, calendarYear, findRequirement, findSemester, resolveCatalog, termLabel } from './data';
+import { activeVariantId, getSemester, useStore, variantsOf } from './store';
+import { exportTimetableImage } from './lib/exportImage';
+import { checkCourse, limitCredits } from './lib/check';
+import { computeProgress } from './lib/progress';
+import { fmtCredits } from './lib/time';
+import { Header } from './components/Header';
+import { SemesterTabs } from './components/SemesterTabs';
+import { CoursePanel } from './components/CoursePanel';
+import { Timetable } from './components/Timetable';
+import { SemesterCourseList } from './components/SemesterCourseList';
+import { RequirementPanel } from './components/RequirementPanel';
+import { ManualCourseDialog } from './components/ManualCourseDialog';
+import { VariantTabs } from './components/VariantTabs';
+import { MobileNav } from './components/MobileNav';
+
+type Toast = { msg: string; kind: 'info' | 'error'; id: number };
+
+export default function App() {
+  const semesters = useStore((s) => s.semesters);
+  const activeKey = useStore((s) => s.activeSemester);
+  const requirementId = useStore((s) => s.requirementId);
+  const admissionYear = useStore((s) => s.admissionYear);
+  const addCourse = useStore((s) => s.addCourse);
+  const removeCourse = useStore((s) => s.removeCourse);
+  const setStatus = useStore((s) => s.setStatus);
+  const setCatalog = useStore((s) => s.setCatalog);
+  const clearSemester = useStore((s) => s.clearSemester);
+
+  const sem = findSemester(activeKey);
+  const plan = getSemester(semesters, sem.key);
+  const catalog = resolveCatalog(sem, plan.catalogId, admissionYear);
+  const catalogEstimated = !!catalog && catalog.year !== calendarYear(sem, admissionYear);
+  const track = useStore((s) => s.track);
+  const useAx = useStore((s) => s.useAx);
+  const req = useMemo(() => applyTrack(findRequirement(requirementId), track, useAx), [requirementId, track, useAx]);
+  const maxCredits = sem.seasonal ? req.maxCreditsSeasonal : req.maxCreditsPerSemester;
+  const minCredits = sem.seasonal ? 0 : (req.minCreditsPerSemester ?? 0);
+  const progress = useMemo(() => computeProgress(req, semesters), [req, semesters]);
+
+  const [preview, setPreview] = useState<Course | null>(null);
+  const [manualOpen, setManualOpen] = useState(false);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const toastTimer = useRef<number>(undefined);
+
+  const notify = useCallback((msg: string, kind: 'info' | 'error' = 'info') => {
+    window.clearTimeout(toastTimer.current);
+    setToast({ msg, kind, id: Date.now() });
+    toastTimer.current = window.setTimeout(() => setToast(null), 3000);
+  }, []);
+
+  const tryAdd = (course: Course, source: PlannedCourse['source']): boolean => {
+    const chk = checkCourse(course, sem.key, semesters);
+    if (chk.added) {
+      notify('이미 담은 과목이에요.', 'error');
+      return false;
+    }
+    if (chk.otherSection) {
+      notify(`${course.name}은(는) 이 학기에 이미 담겨 있어요. 먼저 빼 주세요.`, 'error');
+      return false;
+    }
+    if (chk.conflicts.length) {
+      notify(`시간이 겹쳐요: ${chk.conflicts.map((c) => c.name).join(', ')}`, 'error');
+      return false;
+    }
+    addCourse(sem.key, { ...course, source, catalogId: source === 'catalog' ? catalog?.id : undefined });
+    setPreview(null);
+    const newLimit = limitCredits([...plan.courses, course], req);
+    if (newLimit > maxCredits)
+      notify(`${course.name} 추가 — 신청 기준 ${fmtCredits(newLimit)}학점으로 최대 ${maxCredits}학점을 넘어요.`, 'error');
+    else if (chk.takenIn.length)
+      notify(`${course.name} 추가 — ${chk.takenIn.map((k) => findSemester(k).label).join(', ')}에도 있어요. 학점은 한 번만 계산돼요.`);
+    else notify(`${course.name} 추가 (${fmtCredits(course.credits)}학점)`);
+    return true;
+  };
+
+  const handleRemove = (key: string) => {
+    const c = plan.courses.find((x) => x.key === key);
+    removeCourse(sem.key, key);
+    if (c) notify(`${c.name} 뺐어요.`);
+  };
+
+  const previewConflict = preview ? checkCourse(preview, sem.key, semesters).conflicts.length > 0 : false;
+
+  return (
+    <div className="app">
+      <Header notify={notify} />
+      <SemesterTabs />
+
+      <main className="layout">
+        <aside className="panel panel-left" id="sec-courses">
+          <CoursePanel
+            catalog={catalog}
+            catalogEstimated={catalogEstimated}
+            sem={sem}
+            semesters={semesters}
+            onAdd={tryAdd}
+            onRemove={handleRemove}
+            onHover={setPreview}
+            onManual={() => setManualOpen(true)}
+          />
+        </aside>
+
+        <section className="center" id="sec-timetable">
+          <div className="sem-toolbar">
+            <div className="sem-title">
+              <h2>
+                {sem.label} <span className="sem-cal">{termLabel(sem, admissionYear)}</span>
+              </h2>
+              <div className="segmented" role="group" aria-label="학기 상태">
+                <button className={plan.status === 'planned' ? 'on' : ''} onClick={() => setStatus(sem.key, 'planned')}>
+                  계획 중
+                </button>
+                <button className={plan.status === 'done' ? 'on' : ''} onClick={() => setStatus(sem.key, 'done')}>
+                  이수 완료
+                </button>
+              </div>
+            </div>
+            <div className="sem-controls">
+              <label className="field-inline">
+                <span>개설강좌</span>
+                <select
+                  value={plan.catalogId === undefined ? '__auto' : (plan.catalogId ?? '')}
+                  onChange={(e) =>
+                    setCatalog(sem.key, e.target.value === '__auto' ? undefined : e.target.value || null)
+                  }
+                >
+                  <option value="__auto">자동 ({catalog ? `${catalog.label}${catalogEstimated ? ' · 예상' : ''}` : '없음'})</option>
+                  {CATALOGS.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                  <option value="">사용 안 함</option>
+                </select>
+              </label>
+              <button
+                className="btn btn-small"
+                disabled={plan.courses.length === 0}
+                onClick={() => {
+                  const variant = variantsOf(plan).find((v) => v.id === activeVariantId(plan));
+                  const multi = variantsOf(plan).length > 1;
+                  const label = `${sem.label} · ${termLabel(sem, admissionYear)}${multi && variant ? ` · ${variant.name}` : ''}`;
+                  exportTimetableImage({
+                    title: label,
+                    courses: plan.courses,
+                    totalCredits: plan.courses.reduce((s, c) => s + c.credits, 0),
+                    fileName: `시간표_${termLabel(sem, admissionYear)}${multi && variant ? `_${variant.name}` : ''}.png`,
+                  })
+                    .then(() => notify('시간표 이미지를 저장했어요.'))
+                    .catch((e: Error) => notify(e.message, 'error'));
+                }}
+              >
+                이미지 저장
+              </button>
+              <button
+                className="btn btn-small btn-danger-ghost"
+                disabled={plan.courses.length === 0}
+                onClick={() => {
+                  if (confirm(`${sem.label}의 과목을 모두 뺄까요?`)) clearSemester(sem.key);
+                }}
+              >
+                학기 비우기
+              </button>
+            </div>
+          </div>
+
+          {plan.status === 'planned' && <VariantTabs semKey={sem.key} plan={plan} notify={notify} />}
+
+          <Timetable courses={plan.courses} preview={preview} previewConflict={previewConflict} onRemove={handleRemove} />
+
+          <SemesterCourseList
+            courses={plan.courses}
+            semKey={sem.key}
+            semesters={semesters}
+            req={req}
+            minCredits={minCredits}
+            maxCredits={maxCredits}
+            onRemove={handleRemove}
+          />
+        </section>
+
+        <aside className="panel panel-right" id="sec-req">
+          <RequirementPanel req={req} progress={progress} semesters={semesters} />
+        </aside>
+      </main>
+
+      <ManualCourseDialog
+        open={manualOpen}
+        onClose={() => setManualOpen(false)}
+        onSubmit={(c) => {
+          if (tryAdd(c, 'manual')) setManualOpen(false);
+        }}
+      />
+
+      <MobileNav
+        items={[
+          { id: 'sec-courses', label: '과목 담기' },
+          { id: 'sec-timetable', label: '시간표', sub: `${sem.label.replace('학년 ', '-').replace('학기', '')} · ${fmtCredits(plan.courses.reduce((s, c) => s + c.credits, 0))}학점` },
+          { id: 'sec-req', label: '졸업요건', sub: `${fmtCredits(progress.total.done + progress.total.planned)}/${req.totalCredits}` },
+        ]}
+      />
+
+      {toast && (
+        <div key={toast.id} className={`toast ${toast.kind}`} role="status">
+          {toast.msg}
+        </div>
+      )}
+    </div>
+  );
+}
