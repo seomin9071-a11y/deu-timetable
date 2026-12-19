@@ -73,13 +73,36 @@ export function toCourse(r: RawCourse): Course {
   };
 }
 
+/** DAP 수업계획서 팝업 주소 (수업계획서조회 화면의 '조회' 버튼과 같은 주소) */
+const syllabusUrl = (cat: RawCatalog, r: RawCourse) =>
+  r.emp == null || typeof cat.term !== 'number'
+    ? undefined
+    : `https://dap.deu.ac.kr/Student/UCB/Ucb0510qPopup01.aspx?year=${cat.year}&smt=${cat.term * 10}` +
+      `&curi_num=${r.code}&course_cls=${r.section ?? '001'}&emp_id=${r.emp}&grad_div=${r.grad ?? '01'}&print_div=N`;
+
 const loadCatalog = (raw: unknown): Catalog => {
   const c = raw as RawCatalog;
-  return { ...c, courses: c.courses.map(toCourse) };
+  return { ...c, courses: c.courses.map((r) => ({ ...toCourse(r), syllabus: syllabusUrl(c, r) })) };
 };
 
 export const CATALOGS: Catalog[] = [catalog2026_1, catalog2026_2].map(loadCatalog);
 export const findCatalog = (id: string | null | undefined) => CATALOGS.find((c) => c.id === id) ?? null;
+
+const catalogCourseIndex = new Map(CATALOGS.flatMap((cat) => cat.courses.map((c) => [`${cat.id}:${c.key}`, c] as const)));
+/**
+ * 과목의 수업계획서 주소. 예전에 담아 둔 과목엔 주소가 없어서 개설강좌에서 같은 분반을 찾아요.
+ * 개설강좌에서 담은 과목만 (직접 입력·교육과정 과목은 분반이 없어서 없음).
+ */
+export function syllabusFor(c: Course & { catalogId?: string; source?: string }): string | undefined {
+  if (c.syllabus) return c.syllabus;
+  if (c.source && c.source !== 'catalog') return undefined;
+  if (c.catalogId) return catalogCourseIndex.get(`${c.catalogId}:${c.key}`)?.syllabus;
+  for (const cat of [...CATALOGS].reverse()) {
+    const hit = catalogCourseIndex.get(`${cat.id}:${c.key}`);
+    if (hit?.syllabus) return hit.syllabus;
+  }
+  return undefined;
+}
 
 /* ── 졸업요건 ───────────────────────────────────────── */
 export const REQUIREMENTS: Requirement[] = [ai2026] as unknown as Requirement[];

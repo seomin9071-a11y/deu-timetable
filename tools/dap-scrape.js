@@ -23,9 +23,16 @@ async function deuScrape(year, smt, dept) {
     await new Promise((r) => setTimeout(r, 60));
     return parse(await (await fetch(url, { method: 'POST', body: fd(doc, o) })).text());
   };
+  // 행: 교과목번호|분반|과목명|교수|시간|담당교원번호|grad_div (뒤의 둘은 수업계획서 주소용)
   const rowsOf = (doc) =>
     [...doc.querySelectorAll('tr')]
-      .map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim().replace(/\s+/g, ' ')))
+      .map((tr) => {
+        const td = [...tr.querySelectorAll('td')].map((t) => t.textContent.trim().replace(/\s+/g, ' '));
+        const oc = tr.querySelector('a[onclick*="Popup01"]')?.getAttribute('onclick') ?? '';
+        const emp = (oc.match(/emp_id=([^&']*)/) || [])[1] ?? '';
+        const grad = (oc.match(/grad_div=([^&']*)/) || [])[1] ?? '';
+        return td.length >= 5 ? [...td.slice(0, 5), emp, grad] : td;
+      })
       .filter((r) => r.length >= 5 && /^\d{6}$/.test(r[0]) && /^\w{3}$/.test(r[1]));
 
   let doc = parse(await (await fetch(url)).text());
@@ -42,7 +49,7 @@ async function deuScrape(year, smt, dept) {
     all = all.concat(r);
     console.log(`${smt} ${dept || '전체'} ${all.length}/${total}`);
   }
-  return { total, rows: all.map((r) => r.slice(0, 5).join('|')) };
+  return { total, rows: all.map((r) => r.slice(0, 7).join('|')) };
 }
 
 async function deuCollect(year, smt) {

@@ -2,7 +2,7 @@
 // usage: node tools/build-catalog.mjs <dump-file> <year> <term> <out.json>
 // The dump is either plain text or a saved tool-result JSON ([{type,text}]) whose text holds
 // "<<BEGIN>>" ... "<<END>>" around a JSON object {ai:{rows,total}, free:{...}, all:{...}};
-// each row is "code|section|name|professor|time".
+// each row is "code|section|name|professor|time|emp|grad" (emp/grad: 수업계획서 주소용, 없어도 됨).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,7 +31,7 @@ const courses = [];
 const counts = {};
 for (const group of ['ai', 'free', 'all']) {
   for (const row of data[group].rows) {
-    const [code, section, name, professor, time] = row.split('|').map((s) => s.trim());
+    const [code, section, name, professor, time, emp, grad] = row.split('|').map((s) => s.trim());
     const cat = cur.get(code)?.category;
     if (group === 'all') {
       if (!GE.has(cat)) continue; // 전체 목록에서는 교양만
@@ -45,6 +45,8 @@ for (const group of ['ai', 'free', 'all']) {
     if (professor) c.professor = professor;
     if (time) c.time = time;
     if (!/\[/.test(time ?? '')) c.online = true;
+    if (emp) c.emp = emp; // 수업계획서 주소용 담당교원 번호
+    if (grad && grad !== '01') c.grad = grad;
     courses.push(c);
     counts[c.dept] = (counts[c.dept] ?? 0) + 1;
   }

@@ -18,6 +18,7 @@ import { checkCourse } from '../lib/check';
 import { DAY_LABELS, buildingsOf, fmtCredits, formatSlots, roomsOf } from '../lib/time';
 import { courseColor } from '../lib/color';
 import { CategoryBadge } from './CategoryBadge';
+import { SyllabusLink } from './SyllabusLink';
 
 interface Props {
   catalog: Catalog | null;
@@ -310,16 +311,19 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
                   )}
                 </div>
               </div>
-              <button
-                className={`ci-btn ${chk.added ? 'remove' : ''}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (chk.added) onRemove(c.key);
-                  else onAdd(c, effectiveSource);
-                }}
-              >
-                {chk.added ? '빼기' : '담기'}
-              </button>
+              <div className="ci-actions">
+                <button
+                  className={`ci-btn ${chk.added ? 'remove' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (chk.added) onRemove(c.key);
+                    else onAdd(c, effectiveSource);
+                  }}
+                >
+                  {chk.added ? '빼기' : '담기'}
+                </button>
+                {c.syllabus && <SyllabusLink url={c.syllabus} />}
+              </div>
             </li>
           );
         })}

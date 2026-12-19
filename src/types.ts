@@ -24,6 +24,10 @@ export interface RawCourse {
   /** 포털 형식 "산학협력관-811[화 8], 지천관-620[수 1-2]" 또는 "월 09:00-10:15" */
   time?: string;
   online?: boolean;
+  /** DAP 수업계획서 주소에 쓰는 담당교원 번호 (emp_id) */
+  emp?: string;
+  /** DAP 수업계획서 주소의 grad_div (없으면 "01") */
+  grad?: string;
   /** 아래 항목은 비워 두면 교육과정 데이터에서 교과목번호로 채움 */
   credits?: number;
   category?: string;
@@ -55,6 +59,8 @@ export interface Course {
   online?: boolean;
   note?: string;
   slots: TimeSlot[];
+  /** DAP 수업계획서 주소 (DAP에 로그인돼 있어야 열려요) */
+  syllabus?: string;
 }
 
 export interface Catalog extends Omit<RawCatalog, 'courses'> {
@@ -84,6 +90,8 @@ export interface Curriculum {
 export interface PlannedCourse extends Course {
   source: 'catalog' | 'curriculum' | 'manual';
   catalogId?: string;
+  /** 받은 성적 등급 (A+, A0 … F, P, NP) */
+  grade?: string;
 }
 
 export type SemesterStatus = 'planned' | 'done';
@@ -182,4 +190,7 @@ export interface Requirement {
   notes?: string[];
   tracks?: Track[];
   axMicrodegree?: AxMicrodegree;
+  /** 직전 정규학기 평점에 따른 최대 신청학점 (minGpa 높은 순으로 첫 번째로 맞는 것) */
+  creditLimitByGpa?: { minGpa: number; max: number }[];
+  creditLimitNote?: string;
 }

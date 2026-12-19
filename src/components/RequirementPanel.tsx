@@ -3,6 +3,7 @@ import type { Progress } from '../lib/progress';
 import { SEMESTERS, findRequirement, findSemester } from '../data';
 import { fmtCredits } from '../lib/time';
 import { useStore } from '../store';
+import { fmtGpa } from '../lib/grades';
 
 /** 이수 형태 고르기 + 바뀐 학점 요약 */
 function TrackPicker({ req }: { req: Requirement }) {
@@ -138,6 +139,12 @@ export function RequirementPanel({
             <i className="lg-plan" /> 계획 {fmtCredits(total.planned)}
           </span>
         </div>
+        {progress.gpa.gpa != null && (
+          <div className="total-gpa">
+            전체 평점 <b>{fmtGpa(progress.gpa.gpa)}</b> / 4.5{' '}
+            <span className="muted">(이수 완료 학기 · {fmtCredits(progress.gpa.gpaCredits)}학점)</span>
+          </div>
+        )}
         <div className="total-hint">
           {remaining === 0 ? (
             <>계획대로라면 총 학점을 채워요 🎉</>

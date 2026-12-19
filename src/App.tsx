@@ -5,6 +5,7 @@ import { activeVariantId, getSemester, useStore, variantsOf } from './store';
 import { exportTimetableImage } from './lib/exportImage';
 import { checkCourse, limitCredits } from './lib/check';
 import { computeProgress } from './lib/progress';
+import { creditLimitFor } from './lib/grades';
 import { fmtCredits } from './lib/time';
 import { Header } from './components/Header';
 import { SemesterTabs } from './components/SemesterTabs';
@@ -28,6 +29,7 @@ export default function App() {
   const setStatus = useStore((s) => s.setStatus);
   const setCatalog = useStore((s) => s.setCatalog);
   const clearSemester = useStore((s) => s.clearSemester);
+  const setGrade = useStore((s) => s.setGrade);
 
   const sem = findSemester(activeKey);
   const plan = getSemester(semesters, sem.key);
@@ -36,7 +38,8 @@ export default function App() {
   const track = useStore((s) => s.track);
   const useAx = useStore((s) => s.useAx);
   const req = useMemo(() => applyTrack(findRequirement(requirementId), track, useAx), [requirementId, track, useAx]);
-  const maxCredits = sem.seasonal ? req.maxCreditsSeasonal : req.maxCreditsPerSemester;
+  const creditLimit = creditLimitFor(sem, semesters, req);
+  const maxCredits = creditLimit.max;
   const minCredits = sem.seasonal ? 0 : (req.minCreditsPerSemester ?? 0);
   const progress = useMemo(() => computeProgress(req, semesters), [req, semesters]);
 
@@ -174,11 +177,14 @@ export default function App() {
           <SemesterCourseList
             courses={plan.courses}
             semKey={sem.key}
+            status={plan.status}
             semesters={semesters}
             req={req}
             minCredits={minCredits}
             maxCredits={maxCredits}
+            limitReason={creditLimit.reason}
             onRemove={handleRemove}
+            onGrade={(key, grade) => setGrade(sem.key, key, grade)}
           />
         </section>
 

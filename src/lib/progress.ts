@@ -1,5 +1,6 @@
 import type { PlannedCourse, Requirement, SemesterDef, SemesterPlan } from '../types';
 import { SEMESTERS } from '../data';
+import { computeGpa, isFailed, type Gpa } from './grades';
 
 export interface Amount {
   done: number;
@@ -39,6 +40,8 @@ export interface Progress {
   retakes: number;
   /** 졸업요건 영역에 없는 이수구분 학점 (총 학점에만 반영) */
   uncategorized: number;
+  /** 이수 완료 학기 전체 평점평균 (재수강은 나중 성적만) */
+  gpa: Gpa;
 }
 
 /**
@@ -58,8 +61,8 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
       const prev = chosen.get(c.code);
       if (prev) {
         retakes++;
-        // 이미 이수한 과목을 다시 계획한 경우엔 이수 기록 유지, 그 외엔 나중 학기로 대체
-        if (prev.done && !done) continue;
+        // 이미 이수한 과목을 다시 계획한 경우엔 이수 기록 유지 (F·NP였다면 재수강 계획으로 대체), 그 외엔 나중 학기로 대체
+        if (prev.done && !done && !isFailed(prev.c.grade)) continue;
       }
       chosen.set(c.code, { c, done, sem });
     }
@@ -90,6 +93,8 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
   }
 
   for (const { c, done } of chosen.values()) {
+    // F·NP는 학점을 받지 못해요
+    if (done && isFailed(c.grade)) continue;
     const field = done ? 'done' : 'planned';
     total[field] += c.credits;
     const own = fillTarget.get(c.code) ?? c.category;
@@ -156,7 +161,9 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
   for (const rc of req.categories) if (rc.description && !byId.get(rc.id)!.description) byId.get(rc.id)!.description = rc.description;
 
   const required: RequiredStatus[] = (req.requiredCourses ?? []).map((rc) => {
-    const hits = rc.codes.map((code) => chosen.get(code)).filter((h) => h != null);
+    const hits = rc.codes
+      .map((code) => chosen.get(code))
+      .filter((h): h is NonNullable<typeof h> => h != null && !(h.done && isFailed(h.c.grade)));
     const hit = hits.find((h) => h.done) ?? hits[0];
     return {
       code: rc.codes.join('/'),
@@ -170,6 +177,7 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
     let done = 0;
     let planned = 0;
     for (const { c, done: d } of chosen.values()) {
+      if (d && isFailed(c.grade)) continue;
       const hit = rule.codes
         ? rule.codes.includes(c.code)
         : c.category === rule.category && !!c.area && rule.areas.includes(c.area);
@@ -188,5 +196,6 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
     areaRules,
     retakes,
     uncategorized,
+    gpa: computeGpa([...chosen.values()].filter((x) => x.done).map((x) => x.c)),
   };
 }

@@ -245,6 +245,24 @@ select:focus, input:focus { outline: 2px solid var(--primary-soft); border-color
 .ci-btn:hover { background: var(--primary); color: #fff; }
 .ci-btn.remove { border-color: var(--border-strong); color: var(--text-2); }
 .ci-btn.remove:hover { background: #fee2e2; border-color: #fca5a5; color: var(--danger); }
+.ci-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; }
+.syllabus-btn {
+  display: block; text-align: center; font-size: 11.5px; padding: 3px 6px;
+  border: 1px solid var(--border-strong); border-radius: 7px; color: var(--text-2);
+  background: var(--surface); text-decoration: none; white-space: nowrap;
+}
+.syllabus-btn:hover { border-color: var(--primary); color: var(--primary); }
+a.link-btn.syllabus-link { text-decoration: none; }
+a.link-btn.syllabus-link:hover { color: var(--primary); }
+.row-actions { white-space: nowrap; }
+.limit-reason { font-size: 12.5px; color: #0f766e; background: #e7f7f3; border-radius: 8px; padding: 5px 10px; margin: 0 0 6px; }
+.gpa-bar { font-size: 13px; color: var(--text-2); margin: 0 0 6px; }
+.total-gpa { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+.total-gpa b { color: var(--text); }
+.gpa-bar b { color: var(--text); font-size: 15px; }
+.grade-select { padding: 3px 4px; font-size: 12.5px; min-width: 64px; }
+.grade-select.set { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.sem-table tr.failed td:first-child { color: var(--danger); text-decoration: line-through; }
 
 /* ── 학기 툴바 ───────────────────────────── */
 .sem-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -537,6 +555,8 @@ select:focus, input:focus { outline: 2px solid var(--primary-soft); border-color
   .sem-table td:nth-child(3)::after { content: '학점'; font-weight: 400; color: var(--text-3); font-size: 12px; }
   .sem-table td:nth-child(4) { grid-column: 1; grid-row: 3; font-size: 12px; }
   .sem-table td:nth-child(5) { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+  .sem-table.with-grade td:nth-child(5) { grid-row: 2; align-self: center; }
+  .sem-table.with-grade td:nth-child(6) { grid-column: 2; grid-row: 3; align-self: end; }
   .sem-table .advice { display: flex; margin: 4px 0 0; }
 
   /* 아래 고정 메뉴 */

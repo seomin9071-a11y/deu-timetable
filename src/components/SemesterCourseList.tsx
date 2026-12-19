@@ -1,25 +1,45 @@
-import type { PlannedCourse, Requirement, SemesterPlan } from '../types';
+import type { PlannedCourse, Requirement, SemesterPlan, SemesterStatus } from '../types';
 import { AdviceFlags } from './AdviceFlags';
 import { fmtCredits, formatSlots, roomsOf } from '../lib/time';
 import { limitCredits } from '../lib/check';
+import { GRADES, computeGpa, fmtGpa, isFailed } from '../lib/grades';
+import { syllabusFor } from '../data';
 import { courseColor } from '../lib/color';
 import { CategoryBadge } from './CategoryBadge';
+import { SyllabusLink } from './SyllabusLink';
 
 interface Props {
   courses: PlannedCourse[];
   semKey: string;
+  status: SemesterStatus;
   semesters: Record<string, SemesterPlan>;
   req: Requirement;
   minCredits: number;
   maxCredits: number;
+  /** 최대 신청학점 근거 (직전 학기 평점) */
+  limitReason?: string;
   onRemove: (key: string) => void;
+  onGrade: (key: string, grade: string | undefined) => void;
 }
 
-export function SemesterCourseList({ courses, semKey, semesters, req, minCredits, maxCredits, onRemove }: Props) {
+export function SemesterCourseList({
+  courses,
+  semKey,
+  status,
+  semesters,
+  req,
+  minCredits,
+  maxCredits,
+  limitReason,
+  onRemove,
+  onGrade,
+}: Props) {
   const total = courses.reduce((s, c) => s + c.credits, 0);
   const limit = limitCredits(courses, req);
   const over = limit > maxCredits;
   const under = courses.length > 0 && minCredits > 0 && limit < minCredits;
+  const done = status === 'done';
+  const gpa = done ? computeGpa(courses) : null;
 
   return (
     <div className="sem-list">
@@ -35,47 +55,84 @@ export function SemesterCourseList({ courses, semKey, semesters, req, minCredits
           {under && <span className="flag flag-amber">기준보다 적음</span>}
         </div>
       </div>
+      {limitReason && <div className="limit-reason">📈 {limitReason}</div>}
+      {done && courses.length > 0 && (
+        <div className="gpa-bar">
+          {gpa?.gpa != null ? (
+            <>
+              이 학기 평점 <b>{fmtGpa(gpa.gpa)}</b> <span className="muted">/ 4.5 · {fmtCredits(gpa.gpaCredits)}학점 기준</span>
+            </>
+          ) : (
+            <span className="muted">과목마다 받은 등급을 고르면 학기 평점과 다음 학기 최대 신청학점이 계산돼요.</span>
+          )}
+          {gpa && gpa.graded > 0 && gpa.graded < gpa.total && (
+            <span className="muted"> · 성적 {gpa.graded}/{gpa.total}과목 입력</span>
+          )}
+        </div>
+      )}
       {courses.length === 0 ? (
         <div className="empty">왼쪽 목록에서 과목을 클릭하면 시간표에 바로 들어가요.</div>
       ) : (
-        <table className="sem-table">
+        <table className={`sem-table ${done ? 'with-grade' : ''}`}>
           <thead>
             <tr>
               <th>과목</th>
               <th>이수구분</th>
               <th className="num">학점</th>
               <th>시간 · 강의실</th>
+              {done && <th>성적</th>}
               <th />
             </tr>
           </thead>
           <tbody>
-            {courses.map((c) => (
-              <tr key={c.key}>
-                <td>
-                  <span className="ci-color inline" style={{ background: courseColor(c.code).border }} />
-                  {c.name}
-                  {c.section !== '-' && <span className="muted"> {c.section}</span>}
-                  {c.source === 'manual' && <span className="tag">직접 입력</span>}
-                  {c.source === 'curriculum' && <span className="tag">교육과정</span>}
-                  {req.axMicrodegree?.codes.includes(c.code) && <span className="flag flag-violet">AX 마이크로디그리</span>}
-                  <AdviceFlags course={c} semKey={semKey} semesters={semesters} requirementId={req.id} />
-                </td>
-                <td>
-                  <CategoryBadge category={c.category} />
-                  {c.area && <span className="area"> {c.area}</span>}
-                </td>
-                <td className="num">{fmtCredits(c.credits)}</td>
-                <td className="muted">
-                  {c.slots.length ? formatSlots(c.slots) : c.online ? '온라인' : '시간 없음'}
-                  {roomsOf(c.slots) && ` · ${roomsOf(c.slots)}`}
-                </td>
-                <td className="num">
-                  <button className="link-btn" onClick={() => onRemove(c.key)}>
-                    빼기
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {courses.map((c) => {
+              const syllabus = syllabusFor(c);
+              return (
+                <tr key={c.key} className={done && isFailed(c.grade) ? 'failed' : ''}>
+                  <td>
+                    <span className="ci-color inline" style={{ background: courseColor(c.code).border }} />
+                    {c.name}
+                    {c.section !== '-' && <span className="muted"> {c.section}</span>}
+                    {c.source === 'manual' && <span className="tag">직접 입력</span>}
+                    {c.source === 'curriculum' && <span className="tag">교육과정</span>}
+                    {req.axMicrodegree?.codes.includes(c.code) && <span className="flag flag-violet">AX 마이크로디그리</span>}
+                    <AdviceFlags course={c} semKey={semKey} semesters={semesters} requirementId={req.id} />
+                  </td>
+                  <td>
+                    <CategoryBadge category={c.category} />
+                    {c.area && <span className="area"> {c.area}</span>}
+                  </td>
+                  <td className="num">{fmtCredits(c.credits)}</td>
+                  <td className="muted">
+                    {c.slots.length ? formatSlots(c.slots) : c.online ? '온라인' : '시간 없음'}
+                    {roomsOf(c.slots) && ` · ${roomsOf(c.slots)}`}
+                  </td>
+                  {done && (
+                    <td className="grade-cell">
+                      <select
+                        className={`grade-select ${c.grade ? 'set' : ''}`}
+                        value={c.grade ?? ''}
+                        onChange={(e) => onGrade(c.key, e.target.value || undefined)}
+                        aria-label={`${c.name} 성적`}
+                      >
+                        <option value="">성적</option>
+                        {GRADES.map((g) => (
+                          <option key={g.id} value={g.id}>
+                            {g.id}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                  )}
+                  <td className="num row-actions">
+                    {syllabus && <SyllabusLink url={syllabus} compact />}
+                    <button className="link-btn" onClick={() => onRemove(c.key)}>
+                      빼기
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       )}

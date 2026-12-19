@@ -44,6 +44,7 @@ interface PlannerState extends PersistedData {
   setShowSeasonal: (v: boolean) => void;
   addCourse: (semKey: string, course: PlannedCourse) => void;
   removeCourse: (semKey: string, courseKey: string) => void;
+  setGrade: (semKey: string, courseKey: string, grade: string | undefined) => void;
   setStatus: (semKey: string, status: SemesterStatus) => void;
   setCatalog: (semKey: string, catalogId: string | null | undefined) => void;
   clearSemester: (semKey: string) => void;
@@ -90,6 +91,11 @@ export const useStore = create<PlannerState>()(
         addCourse: (semKey, course) => patchSem(semKey, (p) => ({ ...p, courses: [...p.courses, course] })),
         removeCourse: (semKey, courseKey) =>
           patchSem(semKey, (p) => ({ ...p, courses: p.courses.filter((c) => c.key !== courseKey) })),
+        setGrade: (semKey, courseKey, grade) =>
+          patchSem(semKey, (p) => ({
+            ...p,
+            courses: p.courses.map((c) => (c.key === courseKey ? { ...c, grade: grade || undefined } : c)),
+          })),
         setStatus: (semKey, status) => patchSem(semKey, (p) => ({ ...p, status })),
         setCatalog: (semKey, catalogId) => patchSem(semKey, (p) => ({ ...p, catalogId })),
         clearSemester: (semKey) => patchSem(semKey, (p) => ({ ...p, courses: [] })),
