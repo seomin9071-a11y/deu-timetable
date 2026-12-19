@@ -447,6 +447,7 @@ a.link-btn.syllabus-link:hover { color: var(--primary); }
 .area-legend b { color: var(--text); font-weight: 600; }
 .req-checklist.inline { margin-top: 4px; font-size: 12.5px; }
 .req-checklist.inline li { padding: 2px 0; }
+.req-hint { margin-top: 3px; font-size: 12px; color: var(--text-2); }
 .per-year { margin-top: 5px; font-size: 12px; color: var(--text-2); }
 .per-year-rule { display: block; margin-bottom: 4px; }
 .per-year-chips { display: flex; flex-wrap: wrap; gap: 4px; }

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Course, PlannedCourse } from './types';
-import { CATALOGS, applyTrack, calendarYear, findRequirement, findSemester, resolveCatalog, termLabel } from './data';
+import { CATALOGS, CATEGORY_META, applyTrack, calendarYear, findRequirement, findSemester, resolveCatalog, termLabel } from './data';
 import { activeVariantId, getSemester, useStore, variantsOf } from './store';
 import { exportTimetableImage } from './lib/exportImage';
 import { checkCourse, limitCredits } from './lib/check';
@@ -55,10 +55,14 @@ export default function App() {
   }, []);
 
   const tryAdd = (course: Course, source: PlannedCourse['source']): boolean => {
-    const chk = checkCourse(course, sem.key, semesters, req.onePerYear);
-    if (chk.yearLimit) {
+    const chk = checkCourse(course, sem.key, semesters, req);
+    if (chk.countLimit) {
+      const { course: hit, semKey, scope } = chk.countLimit;
+      const catName = CATEGORY_META[course.category]?.label ?? '이 이수구분';
       notify(
-        `자율교양은 1년에 1과목만 들을 수 있어요. ${findSemester(chk.yearLimit.semKey).label}에 ${chk.yearLimit.course.name}을(를) 담았어요.`,
+        scope === 'year'
+          ? `${catName}은 1년에 1과목만 들을 수 있어요. ${findSemester(semKey).label}에 ${hit.name}을(를) 담았어요.`
+          : `${catName}은 한 학기에 1과목만 들을 수 있어요. 이 학기에 ${hit.name}을(를) 담았어요.`,
         'error',
       );
       return false;

@@ -71,7 +71,19 @@ function Bar({ min, done, planned }: { min: number; done: number; planned: numbe
   );
 }
 
-function Row({ name, min, done, planned }: { name: string; min: number; done: number; planned: number }) {
+function Row({
+  name,
+  min,
+  done,
+  planned,
+  hint,
+}: {
+  name: string;
+  min: number;
+  done: number;
+  planned: number;
+  hint?: string;
+}) {
   const sum = done + planned;
   const met = min > 0 && sum >= min;
   const metDone = min > 0 && done >= min;
@@ -94,9 +106,12 @@ function Row({ name, min, done, planned }: { name: string; min: number; done: nu
       </div>
       {min > 0 && <Bar min={min} done={done} planned={planned} />}
       {min > 0 && sum < min && <div className="req-left">{fmtCredits(min - sum)}학점 더 필요</div>}
+      {hint && <div className="req-hint">{hint}</div>}
     </div>
   );
 }
+
+const SEM_HINT = '한 학기에 1과목만 들을 수 있어요';
 
 const statusMark = (s: 'done' | 'planned' | 'missing') => (s === 'done' ? '✓' : s === 'planned' ? '◐' : '○');
 const ruleStatus = (r: AreaRuleStatus) =>
@@ -126,7 +141,7 @@ function RowTop({ name, min, sum, done }: { name: string; min: number; sum: numb
 }
 
 /** 균형교양: 영역별로 색을 나눈 막대 + 영역 조건 */
-function AreaRow({ cat, rules }: { cat: CategoryProgress; rules: AreaRuleStatus[] }) {
+function AreaRow({ cat, rules, hint }: { cat: CategoryProgress; rules: AreaRuleStatus[]; hint?: string }) {
   const sum = cat.done + cat.planned;
   const pct = (n: number) => (cat.min > 0 ? (n / cat.min) * 100 : 0);
   let left = 100;
@@ -155,6 +170,7 @@ function AreaRow({ cat, rules }: { cat: CategoryProgress; rules: AreaRuleStatus[
           ))}
       </div>
       {sum < cat.min && <div className="req-left">{fmtCredits(cat.min - sum)}학점 더 필요</div>}
+      {hint && <div className="req-hint">{hint}</div>}
       {cat.areas!.length > 0 && (
         <div className="area-legend">
           {cat.areas!.map((a) => (
@@ -197,7 +213,8 @@ function PerYearRow({ cat }: { cat: CategoryProgress }) {
       <div className="per-year">
         <span className="per-year-rule">1년(학년)에 1과목만 들을 수 있어요</span>
         <div className="per-year-chips">
-          {[1, 2, 3, 4].map((y) => {
+          {/* 자율교양은 2학년부터 들을 수 있어서 1학년 칸은 담은 과목이 있을 때만 보여요 */}
+          {[1, 2, 3, 4].filter((y) => y > 1 || byYear.has(y)).map((y) => {
             const p = byYear.get(y);
             return (
               <span key={y} className={`py-chip ${p ? (p.done ? 'done' : 'planned') : ''}`} title={p?.name}>
@@ -277,11 +294,23 @@ export function RequirementPanel({
           .filter((c) => !c.parts)
           .map((c) =>
             c.areas ? (
-              <AreaRow key={c.id} cat={c} rules={progress.areaRules.filter((r) => r.category === c.id)} />
+              <AreaRow
+                key={c.id}
+                cat={c}
+                rules={progress.areaRules.filter((r) => r.category === c.id)}
+                hint={req.onePerSemester?.includes(c.id) ? SEM_HINT : undefined}
+              />
             ) : c.perYear ? (
               <PerYearRow key={c.id} cat={c} />
             ) : (
-              <Row key={c.id} name={c.name} min={c.min} done={c.done} planned={c.planned} />
+              <Row
+                key={c.id}
+                name={c.name}
+                min={c.min}
+                done={c.done}
+                planned={c.planned}
+                hint={req.onePerSemester?.includes(c.id) ? SEM_HINT : undefined}
+              />
             ),
           )}
         {progress.groups.map((g) => (

@@ -194,4 +194,6 @@ export interface Requirement {
   creditLimitByGpa?: { minGpa: number; max: number; /** 직전 학기 최소 이수학점 */ minCredits?: number }[];
   /** 1년(학년)에 1과목만 신청할 수 있는 이수구분 (예: 자율교양) */
   onePerYear?: string[];
+  /** 한 학기에 1과목만 신청할 수 있는 이수구분 (예: 계열교양, 균형교양) */
+  onePerSemester?: string[];
 }
