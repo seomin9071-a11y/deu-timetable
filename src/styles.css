@@ -472,6 +472,13 @@ a.link-btn.syllabus-link:hover { color: var(--primary); }
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-error { color: var(--danger); font-size: 13px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.dialog-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+.dialog-body h2 { font-size: 17px; color: var(--text); }
+.dialog-body p { margin: 0; }
+.dialog-body b { color: var(--text); }
+.dialog-body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.dialog-body a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.syllabus-hint .hint-foot { font-size: 12px; text-align: right; }
 
 .toast {
   position: fixed;
