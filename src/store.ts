@@ -139,6 +139,8 @@ export const useStore = create<PlannerState>()(
     {
       name: STORAGE_KEY,
       version: 2,
+      // 버전을 올려도 저장된 시간표가 지워지지 않게 (필요하면 여기서 옛 형식을 바꿔요)
+      migrate: (persisted) => persisted as PersistedData,
       partialize: (s): PersistedData => ({
         requirementId: s.requirementId,
         track: s.track,

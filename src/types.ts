@@ -187,7 +187,6 @@ export interface Requirement {
   groups?: RequirementGroup[];
   areaRules?: AreaRule[];
   requiredCourses?: { codes: string[]; name: string }[];
-  notes?: string[];
   tracks?: Track[];
   axMicrodegree?: AxMicrodegree;
   /** 직전 정규학기 평점에 따른 최대 신청학점 (minGpa 높은 순으로 첫 번째로 맞는 것) */
@@ -196,4 +195,6 @@ export interface Requirement {
   onePerYear?: string[];
   /** 한 학기에 1과목만 신청할 수 있는 이수구분 (예: 계열교양, 균형교양) */
   onePerSemester?: string[];
+  /** 과목의 학년보다 이른 학기에는 담을 수 없는 이수구분 (예: 자율교양은 대부분 2학년부터) */
+  yearGated?: string[];
 }

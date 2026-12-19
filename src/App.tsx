@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Course, PlannedCourse } from './types';
-import { CATALOGS, CATEGORY_META, applyTrack, calendarYear, findRequirement, findSemester, resolveCatalog, termLabel } from './data';
+import { CATALOGS, CATEGORY_META, SEMESTERS, applyTrack, calendarYear, findRequirement, findSemester, resolveCatalog, termLabel } from './data';
 import { activeVariantId, getSemester, useStore, variantsOf } from './store';
 import { exportTimetableImage } from './lib/exportImage';
 import { checkCourse, limitCredits } from './lib/check';
@@ -54,8 +54,14 @@ export default function App() {
     toastTimer.current = window.setTimeout(() => setToast(null), 3000);
   }, []);
 
+  const RETAKE_BLOCKED = new Set(['A+', 'A0', 'B+', 'B0']);
   const tryAdd = (course: Course, source: PlannedCourse['source']): boolean => {
+    setPreview(null);
     const chk = checkCourse(course, sem.key, semesters, req);
+    if (chk.tooEarly) {
+      notify(`${course.name}은(는) ${chk.tooEarly}학년부터 들을 수 있어요.`, 'error');
+      return false;
+    }
     if (chk.countLimit) {
       const { course: hit, semKey, scope } = chk.countLimit;
       const catName = CATEGORY_META[course.category]?.label ?? '이 이수구분';
@@ -79,11 +85,27 @@ export default function App() {
       notify(`시간이 겹쳐요: ${chk.conflicts.map((c) => c.name).join(', ')}`, 'error');
       return false;
     }
+    // 재수강은 C+ 이하 과목만 (2026-2 수강신청편람). 성적을 넣은 경우에만 막아요.
+    // 앞 학기에 이수한 경우만 재수강이에요
+    const semIdx = SEMESTERS.findIndex((s) => s.key === sem.key);
+    const retakeOf = chk.completedIn.filter((k) => SEMESTERS.findIndex((s) => s.key === k) < semIdx);
+    const highGrade = retakeOf
+      .map((k) => ({ k, g: semesters[k]?.courses.find((c) => c.code === course.code)?.grade }))
+      .find(({ g }) => g && RETAKE_BLOCKED.has(g));
+    if (highGrade) {
+      notify(
+        `재수강은 C+ 이하 과목만 할 수 있어요. ${findSemester(highGrade.k).label}에 ${highGrade.g}을(를) 받았어요.`,
+        'error',
+      );
+      return false;
+    }
     addCourse(sem.key, { ...course, source, catalogId: source === 'catalog' ? catalog?.id : undefined });
     setPreview(null);
     const newLimit = limitCredits([...plan.courses, course], req);
     if (newLimit > maxCredits)
       notify(`${course.name} 추가 — 신청 기준 ${fmtCredits(newLimit)}학점으로 최대 ${maxCredits}학점을 넘어요.`, 'error');
+    else if (retakeOf.length)
+      notify(`${course.name} 재수강으로 담았어요. 학점은 한 번만 계산되고, 재수강은 학기당 6학점까지예요.`);
     else if (chk.takenIn.length)
       notify(`${course.name} 추가 — ${chk.takenIn.map((k) => findSemester(k).label).join(', ')}에도 있어요. 학점은 한 번만 계산돼요.`);
     else notify(`${course.name} 추가 (${fmtCredits(course.credits)}학점)`);

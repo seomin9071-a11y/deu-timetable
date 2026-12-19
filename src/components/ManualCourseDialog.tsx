@@ -54,7 +54,7 @@ export function ManualCourseDialog({ open, onClose, onSubmit }: Props) {
       section: '-',
       credits,
       category: f.category,
-      area: f.category === 'BALANCE' && f.area ? f.area : undefined,
+      area: (f.category === 'BALANCE' || f.category === 'SERIES') && f.area ? f.area : undefined,
       professor: f.professor.trim() || undefined,
       slots,
       source: 'manual',

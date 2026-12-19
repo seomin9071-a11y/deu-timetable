@@ -86,7 +86,8 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
   const fillTarget = new Map<string, string>();
   if (fillers.length) {
     const order = [...chosen.values()]
-      .filter(({ c }) => c.category !== 'MAJOR_REQ')
+      // F·NP로 이수한 과목은 학점이 없어서 자리를 차지하지 않아요
+      .filter(({ c, done }) => c.category !== 'MAJOR_REQ' && !(done && isFailed(c.grade)))
       .sort((a, b) => Number(b.done) - Number(a.done));
     const filled: Record<string, number> = {};
     for (const rc of fillers) filled[rc.id] = 0;

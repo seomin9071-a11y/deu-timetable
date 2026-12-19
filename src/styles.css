@@ -354,9 +354,11 @@ a.link-btn.syllabus-link:hover { color: var(--primary); }
   line-height: 1;
   font-size: 15px;
   opacity: 0;
+  /* 안 보일 땐 눌리지도 않게 (휴대폰에서 모르고 지우는 것 방지) */
+  pointer-events: none;
   transition: opacity 0.1s;
 }
-.tt-block:hover .tt-remove { opacity: 1; }
+.tt-block:hover .tt-remove { opacity: 1; pointer-events: auto; }
 .tt-preview {
   position: absolute;
   left: 3px;
@@ -621,8 +623,10 @@ a.link-btn.syllabus-link:hover { color: var(--primary); }
 
 /* 터치 화면: 블록을 눌러야 × 버튼이 보여요 */
 .tt-block:focus-within .tt-remove,
-.tt-offgrid-item:focus-within .tt-remove { opacity: 1; }
+.tt-offgrid-item:focus-within .tt-remove { opacity: 1; pointer-events: auto; }
 .tt-block:focus, .tt-offgrid-item:focus { outline: 2px solid var(--primary); outline-offset: 1px; z-index: 3; }
 @media (hover: none) {
-  .tt-offgrid-item .tt-remove { opacity: 1; }
+  .tt-offgrid-item .tt-remove { opacity: 1; pointer-events: auto; }
+  /* 터치 화면에선 hover가 남아 있을 수 있어서, 눌러서 고른 블록에서만 × 가 눌려요 */
+  .tt-block:hover:not(:focus-within) .tt-remove { opacity: 0; pointer-events: none; }
 }

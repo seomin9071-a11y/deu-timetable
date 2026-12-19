@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { REQUIREMENTS } from '../data';
+import type { SemesterPlan } from '../types';
+import { REQUIREMENTS, SEMESTERS } from '../data';
 import { EXPORT_APP_ID, useStore } from '../store';
 
 export function Header({ notify }: { notify: (msg: string, kind?: 'info' | 'error') => void }) {
@@ -33,23 +34,35 @@ export function Header({ notify }: { notify: (msg: string, kind?: 'info' | 'erro
     const d = new Date();
     a.href = url;
     a.download = `시간표-백업-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // 바로 지우면 일부 브라우저(Safari 등)에서 저장이 안 될 수 있어요
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify('백업 파일을 저장했어요.');
   };
 
   const handleImport = async (file: File) => {
     try {
       const data = JSON.parse(await file.text());
-      if (data?.app !== EXPORT_APP_ID || typeof data.semesters !== 'object') throw new Error();
+      if (data?.app !== EXPORT_APP_ID || !data.semesters || typeof data.semesters !== 'object') throw new Error();
+      // 학기마다 courses 배열이 있는지 확인 (손상된 파일로 앱이 멈추지 않게)
+      const semesters: Record<string, SemesterPlan> = {};
+      for (const [k, p] of Object.entries(data.semesters as Record<string, any>)) {
+        if (!SEMESTERS.some((s) => s.key === k) || !p || !Array.isArray(p.courses)) throw new Error();
+        semesters[k] = p;
+      }
+      const year = Number(data.admissionYear);
+      const showSeasonal = !!data.showSeasonal;
+      const active = SEMESTERS.find((s) => s.key === data.activeSemester && (showSeasonal || !s.seasonal));
       importData({
         requirementId: REQUIREMENTS.some((r) => r.id === data.requirementId) ? data.requirementId : REQUIREMENTS[0].id,
         track: typeof data.track === 'string' ? data.track : 'single',
         useAx: data.useAx !== false,
-        admissionYear: Number(data.admissionYear) || 2026,
-        showSeasonal: !!data.showSeasonal,
-        activeSemester: data.activeSemester ?? '1-1',
-        semesters: data.semesters,
+        admissionYear: year >= 2023 && year <= 2027 ? year : 2026,
+        showSeasonal,
+        activeSemester: active?.key ?? '1-1',
+        semesters,
       });
       notify('백업을 불러왔어요.');
     } catch {

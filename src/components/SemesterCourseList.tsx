@@ -3,7 +3,7 @@ import { AdviceFlags } from './AdviceFlags';
 import { fmtCredits, formatSlots, roomsOf } from '../lib/time';
 import { limitCredits } from '../lib/check';
 import { GRADES, computeGpa, fmtGpa, isFailed } from '../lib/grades';
-import { syllabusFor } from '../data';
+import { SEMESTERS, syllabusFor } from '../data';
 import { courseColor } from '../lib/color';
 import { CategoryBadge } from './CategoryBadge';
 import { SyllabusLink } from './SyllabusLink';
@@ -40,6 +40,12 @@ export function SemesterCourseList({
   const under = courses.length > 0 && minCredits > 0 && limit < minCredits;
   const done = status === 'done';
   const gpa = done ? computeGpa(courses) : null;
+  // 앞 학기에 이미 담았던 과목은 재수강 (재수강은 학기당 6학점까지, 2026-2 수강신청편람)
+  const semIdx = SEMESTERS.findIndex((s) => s.key === semKey);
+  const earlier = new Set(
+    SEMESTERS.slice(0, Math.max(semIdx, 0)).flatMap((s) => (semesters[s.key]?.courses ?? []).map((c) => c.code)),
+  );
+  const retakeCredits = courses.filter((c) => earlier.has(c.code)).reduce((s, c) => s + c.credits, 0);
 
   return (
     <div className="sem-list">
@@ -53,6 +59,7 @@ export function SemesterCourseList({
           </span>
           {over && <span className="flag flag-red">최대 학점 초과</span>}
           {under && <span className="flag flag-amber">기준보다 적음</span>}
+          {retakeCredits > 6 && <span className="flag flag-red">재수강 6학점 초과</span>}
         </div>
       </div>
       {limitReason && <div className="limit-reason">📈 {limitReason}</div>}
@@ -95,6 +102,7 @@ export function SemesterCourseList({
                     {c.section !== '-' && <span className="muted"> {c.section}</span>}
                     {c.source === 'manual' && <span className="tag">직접 입력</span>}
                     {c.source === 'curriculum' && <span className="tag">교육과정</span>}
+                    {earlier.has(c.code) && <span className="tag">재수강</span>}
                     {req.axMicrodegree?.codes.includes(c.code) && <span className="flag flag-violet">AX 마이크로디그리</span>}
                     <AdviceFlags course={c} semKey={semKey} semesters={semesters} requirementId={req.id} />
                   </td>

@@ -19,9 +19,11 @@ export interface CourseCheck {
    * 학기당 1과목(계열·균형교양)을 이 학기에 이미 담았을 때
    */
   countLimit: { course: PlannedCourse; semKey: string; scope: 'year' | 'semester' } | null;
+  /** 아직 들을 수 없는 학년 (예: 자율교양은 2학년부터). 들을 수 있는 학년, 없으면 null */
+  tooEarly: number | null;
 }
 
-export type CountRules = Pick<Requirement, 'onePerYear' | 'onePerSemester'>;
+export type CountRules = Pick<Requirement, 'onePerYear' | 'onePerSemester' | 'yearGated'>;
 
 export function checkCourse(
   course: Course,
@@ -57,7 +59,10 @@ export function checkCourse(
       }
     }
   }
-  return { added, otherSection, conflicts, takenIn, completedIn, countLimit };
+  const semYear = SEMESTERS.find((s) => s.key === semKey)?.year ?? 1;
+  const tooEarly =
+    rules.yearGated?.includes(course.category) && course.year && course.year > semYear ? course.year : null;
+  return { added, otherSection, conflicts, takenIn, completedIn, countLimit, tooEarly };
 }
 
 export const semesterCredits = (plan: SemesterPlan | undefined) =>

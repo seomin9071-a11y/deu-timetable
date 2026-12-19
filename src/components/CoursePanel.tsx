@@ -63,7 +63,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
   const axCodes = useMemo(() => new Set(findRequirement(requirementId).axMicrodegree?.codes ?? []), [requirementId]);
   const countRules = useMemo(() => {
     const r = findRequirement(requirementId);
-    return { onePerYear: r.onePerYear, onePerSemester: r.onePerSemester };
+    return { onePerYear: r.onePerYear, onePerSemester: r.onePerSemester, yearGated: r.yearGated };
   }, [requirementId]);
 
   const effectiveSource: Source = source === 'catalog' && !catalog ? 'curriculum' : source;
@@ -135,7 +135,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
         ({ chk }) =>
           !hideBlocked ||
           chk.added ||
-          (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length && !chk.countLimit),
+          (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length && !chk.countLimit && !chk.tooEarly),
       )
       .sort(
         (a, b) =>
@@ -187,7 +187,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
         <input className="search" placeholder="과목명 · 교수 · 교과목번호 · 영역" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="filter-row">
           <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="이수구분">
-            <option value="ALL">이수구분 전체</option>
+            <option value="ALL">구분 전체</option>
             {CATALOG_CATEGORIES.map((id) => (
               <option key={id} value={id}>
                 {CATEGORY_META[id].label}
@@ -273,7 +273,7 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
       </div>
       <ul className="course-list">
         {shown.map(({ c, chk }) => {
-          const blocked = !chk.added && (chk.conflicts.length > 0 || !!chk.otherSection || !!chk.countLimit);
+          const blocked = !chk.added && (chk.conflicts.length > 0 || !!chk.otherSection || !!chk.countLimit || !!chk.tooEarly);
           const rooms = roomsOf(c.slots);
           return (
             <li
@@ -310,6 +310,9 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
                     <span className="flag flag-red">겹침: {chk.conflicts.map((x) => x.name).join(', ')}</span>
                   )}
                   {chk.otherSection && !chk.added && <span className="flag flag-red">이미 담음</span>}
+                  {chk.tooEarly && !chk.added && (
+                    <span className="flag flag-red">{chk.tooEarly}학년부터 들을 수 있어요</span>
+                  )}
                   {chk.countLimit && !chk.added && (
                     <span className="flag flag-red">
                       {CATEGORY_META[c.category]?.label}{' '}
