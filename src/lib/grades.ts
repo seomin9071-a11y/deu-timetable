@@ -1,7 +1,7 @@
 import type { PlannedCourse, Requirement, SemesterDef, SemesterPlan } from '../types';
 import { SEMESTERS } from '../data';
 
-/** 동의대 4.5 만점 등급 (P/NP는 평점 계산에서 빠져요) */
+/** 동의대 4.5 만점 등급 (D 등급 없음, P/NP는 평점 계산에서 빠져요) */
 export const GRADES: { id: string; point: number | null }[] = [
   { id: 'A+', point: 4.5 },
   { id: 'A0', point: 4.0 },
@@ -9,8 +9,6 @@ export const GRADES: { id: string; point: number | null }[] = [
   { id: 'B0', point: 3.0 },
   { id: 'C+', point: 2.5 },
   { id: 'C0', point: 2.0 },
-  { id: 'D+', point: 1.5 },
-  { id: 'D0', point: 1.0 },
   { id: 'F', point: 0 },
   { id: 'P', point: null },
   { id: 'NP', point: null },
@@ -45,7 +43,9 @@ export function computeGpa(courses: PlannedCourse[]): Gpa {
   return { gpa: credits > 0 ? sum / credits : null, gpaCredits: credits, graded, total: courses.length };
 }
 
-/** 소수 둘째 자리까지 (학교 성적표처럼 버림이 아니라 반올림) */
+const fmtCreditsPlain = (n: number) => String(Math.round(n * 100) / 100);
+
+/** 소수 둘째 자리까지 (반올림) */
 export const fmtGpa = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
 
 /** 바로 앞 정규학기 (계절학기는 건너뜀) */
@@ -75,17 +75,29 @@ export function creditLimitFor(sem: SemesterDef, semesters: Record<string, Semes
   if (!prev || !plan || plan.status !== 'done' || plan.courses.length === 0) return { max: base };
   const g = computeGpa(plan.courses);
   if (g.gpa == null) return { max: base, prevKey: prev.key };
+  // 성적표처럼 소수 둘째 자리로 맞춰서 비교
+  const shown = Math.round(g.gpa * 100) / 100;
+  // 직전 학기 이수학점 (F·NP 제외, 지도교수멘토링 등 신청학점에서 빠지는 과목 제외)
+  const excluded = new Set(req.creditsExcludedFromLimit ?? []);
+  const earned = plan.courses.reduce(
+    (s, c) => s + (isFailed(c.grade) || excluded.has(c.code) ? 0 : c.credits),
+    0,
+  );
   const rules = [...(req.creditLimitByGpa ?? [])].sort((a, b) => b.minGpa - a.minGpa);
-  const rule = rules.find((r) => g.gpa! >= r.minGpa);
+  const rule = rules.find((r) => shown >= r.minGpa && earned >= (r.minCredits ?? 0));
   const max = rule?.max ?? base;
   const partial = g.graded < g.total ? ` (성적 ${g.graded}/${g.total}과목 입력)` : '';
   const head = `${prev.label} 평점 ${fmtGpa(g.gpa)}${partial}`;
-  return {
-    max,
-    prevKey: prev.key,
-    prevGpa: g.gpa,
-    reason: rules.length
-      ? `${head} → 최대 ${max}학점`
-      : `${head} · ${req.creditLimitNote ?? `평점별 최대 신청학점 기준을 아직 넣지 않아 기본 ${base}학점으로 계산해요.`}`,
-  };
+  let reason: string;
+  if (!rules.length) reason = `${head} · 평점별 기준이 없어 기본 ${base}학점`;
+  else if (rule) reason = `${head} · ${fmtCreditsPlain(earned)}학점 이수 → 성적 우수로 최대 ${max}학점까지 신청할 수 있어요`;
+  else {
+    const top = rules[0];
+    const why =
+      shown >= top.minGpa && top.minCredits && earned < top.minCredits
+        ? `평점은 넘었지만 ${top.minCredits}학점 이상 이수해야 해요 (지금 ${fmtCreditsPlain(earned)}학점)`
+        : `${fmtGpa(top.minGpa)} 이상이면 ${top.max}학점까지 늘어나요`;
+    reason = `${head} → 최대 ${max}학점 · ${why}`;
+  }
+  return { max, prevKey: prev.key, prevGpa: g.gpa, reason };
 }

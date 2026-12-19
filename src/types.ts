@@ -191,6 +191,5 @@ export interface Requirement {
   tracks?: Track[];
   axMicrodegree?: AxMicrodegree;
   /** 직전 정규학기 평점에 따른 최대 신청학점 (minGpa 높은 순으로 첫 번째로 맞는 것) */
-  creditLimitByGpa?: { minGpa: number; max: number }[];
-  creditLimitNote?: string;
+  creditLimitByGpa?: { minGpa: number; max: number; /** 직전 학기 최소 이수학점 */ minCredits?: number }[];
 }
