@@ -49,6 +49,8 @@ export default function App() {
   const req = useMemo(() => applyTrack(findRequirement(requirementId), track, useAx), [requirementId, track, useAx]);
   const creditLimit = creditLimitFor(sem, semesters, req);
   const maxCredits = creditLimit.max;
+  /** 직전 학기 성적이 아직 없을 때 성적에 따라 신청할 수 있는 최대 학점 (없으면 maxCredits) */
+  const hardMax = creditLimit.potential ?? maxCredits;
   const minCredits = sem.seasonal ? 0 : (req.minCreditsPerSemester ?? 0);
   const progress = useMemo(() => computeProgress(req, semesters), [req, semesters]);
 
@@ -112,8 +114,10 @@ export default function App() {
     addCourse(sem.key, { ...course, source, catalogId: source === 'catalog' ? catalog?.id : undefined });
     setPreview(null);
     const newLimit = limitCredits([...plan.courses, course], req);
-    if (newLimit > maxCredits)
-      notify(`${course.name} 추가 — 신청 기준 ${fmtCredits(newLimit)}학점으로 최대 ${maxCredits}학점을 넘어요.`, 'error');
+    if (newLimit > hardMax)
+      notify(`${course.name} 추가 — 신청 기준 ${fmtCredits(newLimit)}학점으로 최대 ${hardMax}학점을 넘어요.`, 'error');
+    else if (newLimit > maxCredits)
+      notify(`${course.name} 추가 — 신청 기준 ${fmtCredits(newLimit)}학점이에요. 직전 학기 평점이 4.3 이상이어야 ${hardMax}학점까지 신청할 수 있어요.`);
     else if (retakeOf.length)
       notify(`${course.name} 재수강으로 담았어요. 학점은 한 번만 계산되고, 재수강은 학기당 6학점까지예요.`);
     else if (chk.takenIn.length)
@@ -230,6 +234,7 @@ export default function App() {
             req={req}
             minCredits={minCredits}
             maxCredits={maxCredits}
+            potentialMax={creditLimit.potential}
             limitReason={creditLimit.reason}
             onRemove={handleRemove}
             onGrade={(key, grade) => setGrade(sem.key, key, grade)}
@@ -260,6 +265,7 @@ export default function App() {
         req={req}
         requirementId={requirementId}
         maxCredits={maxCredits}
+        potentialMax={creditLimit.potential}
         onApply={(courses, asNew) => {
           if (asNew) addVariant(sem.key, true);
           for (const c of courses) addCourse(sem.key, { ...c, source: 'catalog', catalogId: catalog?.id });

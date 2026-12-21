@@ -16,6 +16,8 @@ interface Props {
   req: Requirement;
   minCredits: number;
   maxCredits: number;
+  /** 직전 학기 성적에 따라 늘어날 수 있는 최대 신청학점 (성적이 아직 없을 때) */
+  potentialMax?: number;
   /** 최대 신청학점 근거 (직전 학기 평점) */
   limitReason?: string;
   onRemove: (key: string) => void;
@@ -30,13 +32,16 @@ export function SemesterCourseList({
   req,
   minCredits,
   maxCredits,
+  potentialMax,
   limitReason,
   onRemove,
   onGrade,
 }: Props) {
   const total = courses.reduce((s, c) => s + c.credits, 0);
   const limit = limitCredits(courses, req);
-  const over = limit > maxCredits;
+  // 직전 학기 성적이 아직 없으면 늘어날 수 있는 학점(23)까지는 초과로 보지 않아요
+  const over = limit > (potentialMax ?? maxCredits);
+  const maybeOver = !over && limit > maxCredits;
   const under = courses.length > 0 && minCredits > 0 && limit < minCredits;
   const done = status === 'done';
   const gpa = done ? computeGpa(courses) : null;
@@ -56,8 +61,10 @@ export function SemesterCourseList({
           <span className="muted">
             · 신청 기준 {fmtCredits(limit)} / {minCredits ? `${minCredits}~` : '최대 '}
             {maxCredits}
+            {potentialMax ? ` (성적 우수 시 ${potentialMax})` : ''}
           </span>
           {over && <span className="flag flag-red">최대 학점 초과</span>}
+          {maybeOver && <span className="flag flag-amber">평점 4.3 이상일 때만</span>}
           {under && <span className="flag flag-amber">기준보다 적음</span>}
           {retakeCredits > 6 && <span className="flag flag-red">재수강 6학점 초과</span>}
         </div>

@@ -17,6 +17,8 @@ interface Props {
   req: Requirement;
   requirementId: string;
   maxCredits: number;
+  /** 직전 학기 성적이 아직 없을 때 성적에 따라 늘어날 수 있는 최대 신청학점 */
+  potentialMax?: number;
   /** 추천 조합을 담기: asNewVariant면 지금 안을 복제한 새 안에 담아요 */
   onApply: (courses: Course[], asNewVariant: boolean) => void;
 }
@@ -40,7 +42,9 @@ export function RecommendDialog(p: Props) {
     else if (!p.open && d.open) d.close();
   }, [p.open]);
 
-  const target = targetPick === 'MAX' ? p.maxCredits : Math.min(targetPick, p.maxCredits);
+  // 직전 학기 성적이 아직 없으면 성적 우수(23학점)를 가정한 최대까지 고를 수 있어요
+  const top = p.potentialMax ?? p.maxCredits;
+  const target = targetPick === 'MAX' ? top : Math.min(targetPick, top);
   const opts: RecOptions = useMemo(
     () => ({ dayPrefs, avoidFirst, fewerDays, includeOnline, targetCredits: target }),
     [dayPrefs, avoidFirst, fewerDays, includeOnline, target],
@@ -55,15 +59,15 @@ export function RecommendDialog(p: Props) {
             semesters: p.semesters,
             req: p.req,
             requirementId: p.requirementId,
-            maxCredits: p.maxCredits,
+            maxCredits: top,
             opts,
           })
         : null,
-    [p.open, p.catalog, p.catalogEstimated, p.sem, p.semesters, p.req, p.requirementId, p.maxCredits, opts],
+    [p.open, p.catalog, p.catalogEstimated, p.sem, p.semesters, p.req, p.requirementId, top, opts],
   );
 
   const targets: number[] = [];
-  for (let n = p.maxCredits - 1; n >= 12; n--) targets.push(n);
+  for (let n = top - 1; n >= 12; n--) targets.push(n);
 
   return (
     <dialog ref={ref} className="dialog rec-dialog" onClose={p.onClose} onCancel={p.onClose}>
@@ -107,10 +111,10 @@ export function RecommendDialog(p: Props) {
                 value={targetPick === 'MAX' ? 'MAX' : String(target)}
                 onChange={(e) => setTargetPick(e.target.value === 'MAX' ? 'MAX' : Number(e.target.value))}
               >
-                <option value="MAX">최대 ({p.maxCredits})</option>
+                <option value="MAX">최대 ({top}{p.potentialMax ? ' · 성적 우수 시' : ''})</option>
                 {targets.map((n) => (
                   <option key={n} value={n}>
-                    {n}학점
+                    {n}학점{p.potentialMax && n === p.maxCredits ? ' (기본 최대)' : ''}
                   </option>
                 ))}
               </select>
@@ -130,6 +134,12 @@ export function RecommendDialog(p: Props) {
           </div>
         </fieldset>
 
+        {p.potentialMax && target > p.maxCredits && (
+          <p className="rec-note">
+            직전 학기 성적이 아직 없어서, 평점 4.3 이상이라고 보고 최대 {p.potentialMax}학점까지 채웠어요. 아니라면 목표
+            학점을 {p.maxCredits}학점으로 바꿔 주세요.
+          </p>
+        )}
         {result?.notes.map((n) => (
           <p key={n} className="rec-note">
             {n}

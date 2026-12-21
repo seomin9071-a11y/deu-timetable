@@ -64,6 +64,8 @@ export interface CreditLimit {
   reason?: string;
   prevKey?: string;
   prevGpa?: number;
+  /** 직전 학기 성적이 아직 없을 때, 성적에 따라 늘어날 수 있는 최대 신청학점 (예: 23) */
+  potential?: number;
 }
 
 /** 이 학기의 최대 신청학점: 직전 정규학기가 이수 완료이고 성적이 다 들어가 있으면 평점 기준 적용 */
@@ -72,9 +74,22 @@ export function creditLimitFor(sem: SemesterDef, semesters: Record<string, Semes
   const base = req.maxCreditsPerSemester;
   const prev = previousRegular(sem);
   const plan = prev ? semesters[prev.key] : undefined;
-  if (!prev || !plan || plan.status !== 'done' || plan.courses.length === 0) return { max: base };
+  const rules = [...(req.creditLimitByGpa ?? [])].sort((a, b) => b.minGpa - a.minGpa);
+  // 직전 학기가 아직 계획 중이거나 성적이 없으면: 기본 학점이지만, 평점에 따라 늘어날 수 있다고 알려 줘요
+  const unknown = (prevKey?: string): CreditLimit => {
+    const top = rules[0];
+    if (!prev || !top || top.max <= base) return { max: base, prevKey };
+    const cond = `평점 ${fmtGpa(top.minGpa)} 이상${top.minCredits ? `(${top.minCredits}학점 이상 이수)` : ''}`;
+    return {
+      max: base,
+      prevKey,
+      potential: top.max,
+      reason: `${prev.label} 성적이 아직 없어요 · ${cond}이면 최대 ${top.max}학점까지 신청할 수 있어요 (그 전엔 ${base}학점)`,
+    };
+  };
+  if (!prev || !plan || plan.status !== 'done' || plan.courses.length === 0) return unknown();
   const g = computeGpa(plan.courses);
-  if (g.gpa == null) return { max: base, prevKey: prev.key };
+  if (g.gpa == null) return unknown(prev.key);
   // 성적표처럼 소수 둘째 자리로 맞춰서 비교
   const shown = Math.round(g.gpa * 100) / 100;
   // 직전 학기 이수학점 (F·NP 제외, 지도교수멘토링 등 신청학점에서 빠지는 과목 제외)
@@ -83,7 +98,6 @@ export function creditLimitFor(sem: SemesterDef, semesters: Record<string, Semes
     (s, c) => s + (isFailed(c.grade) || excluded.has(c.code) ? 0 : c.credits),
     0,
   );
-  const rules = [...(req.creditLimitByGpa ?? [])].sort((a, b) => b.minGpa - a.minGpa);
   const rule = rules.find((r) => shown >= r.minGpa && earned >= (r.minCredits ?? 0));
   const max = rule?.max ?? base;
   const partial = g.graded < g.total ? ` (성적 ${g.graded}/${g.total}과목 입력)` : '';

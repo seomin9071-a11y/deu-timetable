@@ -47,6 +47,8 @@ export interface RecResult {
 const NOON = 12 * 60;
 const FIRST_PERIOD_END = 10 * 60;
 const SCORED = new Set(['MAJOR_REQ', 'MAJOR_ELEC', 'COMMON', 'SERIES', 'BALANCE', 'AUTO']);
+/** 영역 학점을 다 채우면 추천하지 않는 교양 */
+const GE_LIMITED = new Set(['SERIES', 'BALANCE', 'AUTO']);
 
 export const DEFAULT_DAY_PREFS: DayPref[] = ['any', 'any', 'any', 'any', 'any', 'off'];
 
@@ -117,6 +119,11 @@ export function recommend({ catalog, catalogEstimated, sem, semesters, req, requ
   const rules = { onePerYear: req.onePerYear, onePerSemester: req.onePerSemester, yearGated: req.yearGated };
   const eligible = catalog.courses.filter((c) => {
     if (!SCORED.has(c.category) || excluded.has(c.code)) return false;
+    // 편람에 권장 학기가 정해진 과목은 그 학기에만 (예: 디지털시대의슬로리딩은 2학년 2학기)
+    const curTerm = findCurriculumCourse(c.code)?.term;
+    if (!sem.seasonal && curTerm != null && curTerm !== sem.term) return false;
+    // 이미 다 채운 교양 영역은 더 듣지 않아도 돼요
+    if (GE_LIMITED.has(c.category) && (remainBase[c.category] ?? 0) <= 0) return false;
     if (c.category.startsWith('MAJOR')) {
       // 전공은 편람에 있는 과목만, 그 학년까지 권장된 과목만
       const cur = findCurriculumCourse(c.code);
@@ -247,10 +254,8 @@ function scoreCourse(c: Course, x: ScoreCtx): { score: number; reason: string } 
   const label = CATEGORY_META[c.category]?.label ?? c.category;
 
   if (x.missingRequired.has(c.code)) {
-    // 편람 권장 학기가 다른 필수 과목(두 학기 모두 열리는 공통교양 등)은 권장 학기에 듣도록 순위를 낮춰요
-    const offTerm = cur?.year === x.sem.year && cur.term != null && cur.term !== x.sem.term;
-    score += offTerm ? 20 : 100;
-    reasons.push(offTerm ? `아직 안 들은 필수 과목 (편람은 ${cur!.year}학년 ${cur!.term}학기)` : '아직 안 들은 필수 과목');
+    score += 100;
+    reasons.push('아직 안 들은 필수 과목');
   }
   switch (c.category) {
     case 'MAJOR_REQ': {
@@ -262,6 +267,8 @@ function scoreCourse(c: Course, x: ScoreCtx): { score: number; reason: string } 
     }
     case 'MAJOR_ELEC': {
       const need = left('MAJOR_ELEC') > 0;
+      // 전공선택도 다 채웠으면 초과분은 일반선택으로 가요. 일반선택까지 다 찼으면 추천하지 않아요
+      if (!need && left('FREE') <= 0) return { score: 0, reason: '' };
       score += (need ? 30 : 8) + (cur?.year === x.sem.year ? 10 : 0);
       reasons.push(
         `${label}${cur?.year ? ` · ${cur.year}학년${cur.term ? ` ${cur.term}학기` : ''} 권장` : ''}${need ? '' : ' (전공 학점은 채움)'}`,
@@ -272,14 +279,16 @@ function scoreCourse(c: Course, x: ScoreCtx): { score: number; reason: string } 
     case 'SERIES':
     case 'AUTO': {
       const need = left(c.category) > 0;
-      score += need ? (c.category === 'AUTO' ? 22 : 25) : 3;
+      // 영역 학점을 다 채웠으면 추천하지 않아요
+      if (!need) return { score: 0, reason: '' };
+      score += c.category === 'AUTO' ? 22 : 25;
       const area = x.unmetAreas.find(
         (r) => !r.codes && r.category === c.category && c.area && r.areas.includes(c.area) && !x.areasHit.has(`${c.category}:${c.area}`),
       );
-      if (area && need) {
+      if (area) {
         score += 20;
         reasons.push(area.name.startsWith(label) ? `${area.name} 조건` : `${label} · ${area.name} 조건`);
-      } else reasons.push(need ? `${label} · ${fmtCredits(left(c.category))}학점 남음` : `${label} (영역 학점은 채움)`);
+      } else reasons.push(`${label} · ${fmtCredits(left(c.category))}학점 남음`);
       break;
     }
     case 'COMMON':
