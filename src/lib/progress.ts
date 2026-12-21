@@ -146,12 +146,12 @@ export function computeProgress(req: Requirement, semesters: Record<string, Seme
     planned: g.categories.reduce((s, id) => s + (raw[id]?.planned ?? 0), 0),
   }));
 
-  // 그룹 최소 학점을 넘긴 초과분을 받아 주는 영역 (일반선택)
+  // 그룹 최소 학점을 넘긴 초과분을 받아 주는 영역 (그 밖의 학점 = 일반선택 과목 + 교양·전공 초과)
   for (const rc of req.categories) {
     if (!rc.absorbsSurplusOf?.length) continue;
     const cat = byId.get(rc.id)!;
     cat.description = rc.description;
-    const parts = [{ label: `${rc.name} 과목`, credits: cat.done + cat.planned }];
+    const parts = [{ label: '일반선택 과목', credits: cat.done + cat.planned }];
     for (const gid of rc.absorbsSurplusOf) {
       const g = groups.find((x) => x.id === gid);
       if (!g) continue;

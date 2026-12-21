@@ -32,6 +32,7 @@ export function RecommendDialog(p: Props) {
   const [avoidFirst, setAvoidFirst] = useSessionState('rec:avoidFirst', false);
   const [fewerDays, setFewerDays] = useSessionState('rec:fewerDays', false);
   const [includeOnline, setIncludeOnline] = useSessionState('rec:online', true);
+  const [includeUpper, setIncludeUpper] = useSessionState('rec:upper', false);
   /** 'MAX' = 이 학기 최대 신청학점 */
   const [targetPick, setTargetPick] = useSessionState<number | 'MAX'>('rec:target', 'MAX');
 
@@ -46,8 +47,8 @@ export function RecommendDialog(p: Props) {
   const top = p.potentialMax ?? p.maxCredits;
   const target = targetPick === 'MAX' ? top : Math.min(targetPick, top);
   const opts: RecOptions = useMemo(
-    () => ({ dayPrefs, avoidFirst, fewerDays, includeOnline, targetCredits: target }),
-    [dayPrefs, avoidFirst, fewerDays, includeOnline, target],
+    () => ({ dayPrefs, avoidFirst, fewerDays, includeOnline, includeUpper, targetCredits: target }),
+    [dayPrefs, avoidFirst, fewerDays, includeOnline, includeUpper, target],
   );
   const result = useMemo(
     () =>
@@ -130,6 +131,10 @@ export function RecommendDialog(p: Props) {
             <label className="toggle small">
               <input type="checkbox" checked={includeOnline} onChange={(e) => setIncludeOnline(e.target.checked)} />
               <span>사이버강좌 포함</span>
+            </label>
+            <label className="toggle small" title="같은 학기에 열리는 다음 학년 전공선택도 후보에 넣어요">
+              <input type="checkbox" checked={includeUpper} onChange={(e) => setIncludeUpper(e.target.checked)} />
+              <span>윗학년 전공 포함</span>
             </label>
           </div>
         </fieldset>

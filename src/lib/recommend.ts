@@ -17,6 +17,8 @@ export interface RecOptions {
   fewerDays: boolean;
   /** 사이버강좌도 추천에 넣기 */
   includeOnline: boolean;
+  /** 다음 학년 전공선택(같은 학기 개설)도 후보에 넣기 */
+  includeUpper: boolean;
   /** 목표 학점 (신청학점 기준, 최대 신청학점을 넘지 않아요) */
   targetCredits: number;
 }
@@ -127,7 +129,9 @@ export function recommend({ catalog, catalogEstimated, sem, semesters, req, requ
     if (c.category.startsWith('MAJOR')) {
       // 전공은 편람에 있는 과목만, 그 학년까지 권장된 과목만
       const cur = findCurriculumCourse(c.code);
-      if (!cur || (cur.year ?? 1) > sem.year) return false;
+      // 윗학년 전공 포함을 켜면 다음 학년 전공선택까지 (전공을 미리 듣는 걸 막는 학칙은 없어요, 편람 p.26)
+      const maxYear = opts.includeUpper && c.category === 'MAJOR_ELEC' ? sem.year + 1 : sem.year;
+      if (!cur || (cur.year ?? 1) > maxYear) return false;
       // 앞 학년 전공필수(예: 1학년 자유전공 분반)는 전공필수 학점이 모자랄 때나 필수 과목일 때만
       if (c.category === 'MAJOR_REQ' && (cur.year ?? 1) < sem.year && !missingRequired.has(c.code) && (remainBase.MAJOR_REQ ?? 0) <= 0)
         return false;
@@ -229,8 +233,10 @@ export function recommend({ catalog, catalogEstimated, sem, semesters, req, requ
   plans.sort((a, b) => b.limitTotal - a.limitTotal);
   if (plans.length && plans[0].limitTotal < limit - 2)
     notes.push(
-      `조건을 지키면서 목표 ${limit}학점까지 채울 과목이 부족해요. 요일 조건을 조금 풀거나 과목 목록에서 직접 골라 보세요.`,
+      `조건을 지키면서 목표 ${limit}학점까지 채울 과목이 부족해요. ${opts.includeUpper ? '' : '"윗학년 전공 포함"을 켜거나 '}요일 조건을 조금 풀거나 과목 목록에서 직접 골라 보세요.`,
     );
+  if (plans.some((pl) => pl.items.some((it) => (findCurriculumCourse(it.course.code)?.year ?? 0) > sem.year)))
+    notes.push('"미리 듣기" 과목은 윗학년 전공이에요. 막는 학칙은 없지만, 선수과목과 수강신청 화면의 수강 대상 제한을 확인해 주세요.');
   return { plans, notes };
 }
 
@@ -267,11 +273,13 @@ function scoreCourse(c: Course, x: ScoreCtx): { score: number; reason: string } 
     }
     case 'MAJOR_ELEC': {
       const need = left('MAJOR_ELEC') > 0;
-      // 전공선택도 다 채웠으면 초과분은 일반선택으로 가요. 일반선택까지 다 찼으면 추천하지 않아요
+      // 전공선택도 다 채웠으면 초과분은 '그 밖의 학점'으로 가요. 그것까지 다 찼으면 추천하지 않아요
       if (!need && left('FREE') <= 0) return { score: 0, reason: '' };
-      score += (need ? 30 : 8) + (cur?.year === x.sem.year ? 10 : 0);
+      const ahead = (cur?.year ?? 0) > x.sem.year;
+      // 제 학년 과목을 먼저, 윗학년 과목은 그다음에
+      score += (need ? 30 : 8) + (cur?.year === x.sem.year ? 10 : ahead ? -4 : 0);
       reasons.push(
-        `${label}${cur?.year ? ` · ${cur.year}학년${cur.term ? ` ${cur.term}학기` : ''} 권장` : ''}${need ? '' : ' (전공 학점은 채움)'}`,
+        `${label}${cur?.year ? ` · ${cur.year}학년${cur.term ? ` ${cur.term}학기` : ''} 권장` : ''}${ahead ? ' (미리 듣기)' : ''}${need ? '' : ' (전공 학점은 채움)'}`,
       );
       break;
     }

@@ -38,13 +38,13 @@ function TrackPicker({ req }: { req: Requirement }) {
             + {track.extra.name} <b>{track.extra.min}</b>
           </>
         )}
-        {free != null && <> · 일반선택 자리 {free}</>}
+        {free != null && <> · 그 밖의 학점 {free}</>}
       </div>
       {track.axEligible && ax && (
         <label className="toggle small">
           <input type="checkbox" checked={useAx} onChange={(e) => setUseAx(e.target.checked)} />
           <span>
-            {ax.name} 과목으로 채우기 ({ax.count}과목 · {ax.credits}학점)
+            {ax.name} 과목으로 채우기 ({ax.count}과목 · {ax.credits}학점 · 신청 가능 여부 확인 필요)
           </span>
         </label>
       )}
