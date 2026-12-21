@@ -16,6 +16,7 @@ import { RequirementPanel } from './components/RequirementPanel';
 import { ManualCourseDialog } from './components/ManualCourseDialog';
 import { VariantTabs } from './components/VariantTabs';
 import { MobileNav } from './components/MobileNav';
+import { RecommendDialog } from './components/RecommendDialog';
 
 type Toast = { msg: string; kind: 'info' | 'error'; id: number };
 
@@ -37,6 +38,7 @@ export default function App() {
   const setCatalog = useStore((s) => s.setCatalog);
   const clearSemester = useStore((s) => s.clearSemester);
   const setGrade = useStore((s) => s.setGrade);
+  const addVariant = useStore((s) => s.addVariant);
 
   const sem = findSemester(activeKey);
   const plan = getSemester(semesters, sem.key);
@@ -52,6 +54,7 @@ export default function App() {
 
   const [preview, setPreview] = useState<Course | null>(null);
   const [manualOpen, setManualOpen] = useState(false);
+  const [recOpen, setRecOpen] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<number>(undefined);
 
@@ -162,6 +165,11 @@ export default function App() {
               </div>
             </div>
             <div className="sem-controls">
+              {plan.status === 'planned' && (
+                <button className="btn btn-small btn-primary" onClick={() => setRecOpen(true)}>
+                  자동 추천
+                </button>
+              )}
               <label className="field-inline">
                 <span>개설강좌</span>
                 <select
@@ -238,6 +246,26 @@ export default function App() {
         onClose={() => setManualOpen(false)}
         onSubmit={(c) => {
           if (tryAdd(c, 'manual')) setManualOpen(false);
+        }}
+      />
+
+      <RecommendDialog
+        open={recOpen}
+        onClose={() => setRecOpen(false)}
+        sem={sem}
+        plan={plan}
+        catalog={catalog}
+        catalogEstimated={catalogEstimated}
+        semesters={semesters}
+        req={req}
+        requirementId={requirementId}
+        maxCredits={maxCredits}
+        onApply={(courses, asNew) => {
+          if (asNew) addVariant(sem.key, true);
+          for (const c of courses) addCourse(sem.key, { ...c, source: 'catalog', catalogId: catalog?.id });
+          setRecOpen(false);
+          const credits = courses.reduce((s, c) => s + c.credits, 0);
+          notify(`추천 과목 ${courses.length}개(${fmtCredits(credits)}학점)를 ${asNew ? '새 안에' : '지금 안에'} 담았어요.`);
         }}
       />
 
