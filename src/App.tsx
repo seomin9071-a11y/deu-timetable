@@ -17,6 +17,7 @@ import { ManualCourseDialog } from './components/ManualCourseDialog';
 import { VariantTabs } from './components/VariantTabs';
 import { MobileNav } from './components/MobileNav';
 import { RecommendDialog } from './components/RecommendDialog';
+import { MicrodegreeDialog } from './components/MicrodegreeDialog';
 
 type Toast = { msg: string; kind: 'info' | 'error'; id: number };
 
@@ -57,6 +58,7 @@ export default function App() {
   const [preview, setPreview] = useState<Course | null>(null);
   const [manualOpen, setManualOpen] = useState(false);
   const [recOpen, setRecOpen] = useState(false);
+  const [mdOpen, setMdOpen] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<number>(undefined);
 
@@ -242,7 +244,7 @@ export default function App() {
         </section>
 
         <aside className="panel panel-right" id="sec-req">
-          <RequirementPanel req={req} progress={progress} semesters={semesters} />
+          <RequirementPanel req={req} progress={progress} semesters={semesters} onOpenMicrodegrees={() => setMdOpen(true)} />
         </aside>
       </main>
 
@@ -273,6 +275,16 @@ export default function App() {
           const credits = courses.reduce((s, c) => s + c.credits, 0);
           notify(`추천 과목 ${courses.length}개(${fmtCredits(credits)}학점)를 ${asNew ? '새 안에' : '지금 안에'} 담았어요.`);
         }}
+      />
+
+      <MicrodegreeDialog
+        open={mdOpen}
+        onClose={() => setMdOpen(false)}
+        req={req}
+        sem={sem}
+        catalog={catalog}
+        semesters={semesters}
+        onAdd={(c) => tryAdd(c, 'catalog')}
       />
 
       <MobileNav

@@ -581,6 +581,41 @@ a.link-btn.syllabus-link:hover { color: var(--primary); }
   .rec-body { padding: 12px; }
 }
 
+/* ── 마이크로디그리 목록 */
+.md-dialog { width: min(820px, calc(100vw - 24px)); }
+.md-tools { display: flex; flex-direction: column; gap: 8px; }
+.md-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.md-filter { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
+.md-filter.on { background: var(--primary, #2563eb); border-color: var(--primary, #2563eb); color: #fff; }
+.md-count { margin: 0; font-size: 12.5px; }
+.md-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.md-card.md-no { opacity: 0.6; }
+.md-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.md-card-head h3 { font-size: 15px; }
+.md-depts { font-size: 12.5px; color: var(--text-2); }
+.md-elig { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border-radius: 8px; padding: 5px 8px; }
+.md-elig.no { color: #9f1239; background: #ffe4e8; }
+.md-prog { display: flex; align-items: center; gap: 10px; font-size: 12.5px; flex-wrap: wrap; }
+.md-bar { flex: 0 0 160px; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; display: flex; }
+.md-bar-done { background: #7c3aed; }
+.md-bar-plan { background: repeating-linear-gradient(45deg, #c4b5fd 0 4px, #ede9fe 4px 8px); }
+.md-met { color: #15803d; font-weight: 600; }
+.md-card details summary { cursor: pointer; font-size: 13px; color: var(--text-2); }
+.md-group { margin-top: 6px; }
+.md-group-label { font-size: 12.5px; font-weight: 600; margin-bottom: 2px; }
+.md-courses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.md-course { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
+.md-course-name { font-weight: 500; }
+.md-none { font-size: 12px; }
+.md-sections { list-style: none; margin: 4px 0 4px 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.md-sections li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--text-2); border-left: 2px solid var(--border); padding-left: 8px; }
+.md-source { font-size: 12px; margin: 0; }
+.md-open { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 640px) {
+  .md-dialog { width: 100vw; }
+  .md-bar { flex-basis: 120px; }
+}
+
 /* ── 휴대폰 ─────────────────────────────── */
 .mobile-nav { display: none; }
 @media (max-width: 640px) {

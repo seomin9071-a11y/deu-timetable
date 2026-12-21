@@ -176,6 +176,8 @@ export interface AreaRule {
 export interface Requirement {
   id: string;
   name: string;
+  /** 학생 소속 학과 (마이크로디그리 신청 조건 판단) */
+  dept?: string;
   source?: string;
   totalCredits: number;
   maxCreditsPerSemester: number;

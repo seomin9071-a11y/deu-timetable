@@ -6,7 +6,7 @@ import { useStore } from '../store';
 import { fmtGpa } from '../lib/grades';
 
 /** 이수 형태 고르기 + 바뀐 학점 요약 */
-function TrackPicker({ req }: { req: Requirement }) {
+function TrackPicker({ req, onOpenMicrodegrees }: { req: Requirement; onOpenMicrodegrees?: () => void }) {
   const trackId = useStore((s) => s.track);
   const useAx = useStore((s) => s.useAx);
   const setTrack = useStore((s) => s.setTrack);
@@ -40,6 +40,11 @@ function TrackPicker({ req }: { req: Requirement }) {
         )}
         {free != null && <> · 그 밖의 학점 {free}</>}
       </div>
+      {onOpenMicrodegrees && (
+        <button className="btn btn-small md-open" onClick={onOpenMicrodegrees}>
+          마이크로디그리 과정 목록 보기
+        </button>
+      )}
       {track.axEligible && ax && (
         <label className="toggle small">
           <input type="checkbox" checked={useAx} onChange={(e) => setUseAx(e.target.checked)} />
@@ -233,10 +238,12 @@ export function RequirementPanel({
   req,
   progress,
   semesters,
+  onOpenMicrodegrees,
 }: {
   req: Requirement;
   progress: Progress;
   semesters: Record<string, SemesterPlan>;
+  onOpenMicrodegrees?: () => void;
 }) {
   const { total } = progress;
   const sum = total.done + total.planned;
@@ -252,7 +259,7 @@ export function RequirementPanel({
         <h2>졸업요건</h2>
       </div>
       <div className="req-title">{req.name}</div>
-      <TrackPicker req={req} />
+      <TrackPicker req={req} onOpenMicrodegrees={onOpenMicrodegrees} />
 
       <div className="total-card">
         <div className="total-num">
