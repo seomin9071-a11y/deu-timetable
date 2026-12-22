@@ -1,6 +1,6 @@
 import type { Catalog, Course, PlannedCourse, Requirement, SemesterDef, SemesterPlan } from '../types';
 import { CATEGORY_META, findCurriculumCourse } from '../data';
-import { checkCourse, limitCredits } from './check';
+import { checkCourse, isOffTerm, limitCredits } from './check';
 import { computeProgress } from './progress';
 import { adviseCourse } from './prereq';
 import { DAY_LABELS, coursesOverlap, fmtCredits } from './time';
@@ -122,8 +122,7 @@ export function recommend({ catalog, catalogEstimated, sem, semesters, req, requ
   const eligible = catalog.courses.filter((c) => {
     if (!SCORED.has(c.category) || excluded.has(c.code)) return false;
     // 편람에 권장 학기가 정해진 과목은 그 학기에만 (예: 디지털시대의슬로리딩은 2학년 2학기)
-    const curTerm = findCurriculumCourse(c.code)?.term;
-    if (!sem.seasonal && curTerm != null && curTerm !== sem.term) return false;
+    if ((sem.term === 1 || sem.term === 2) && isOffTerm(c.code, sem.term, sem.key, semesters)) return false;
     // 이미 다 채운 교양 영역은 더 듣지 않아도 돼요
     if (GE_LIMITED.has(c.category) && (remainBase[c.category] ?? 0) <= 0) return false;
     if (c.category.startsWith('MAJOR')) {

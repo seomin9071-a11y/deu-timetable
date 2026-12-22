@@ -33,13 +33,13 @@ const hintSeen = () => {
   }
 };
 
-export function SyllabusLink({ url, compact }: { url: string; compact?: boolean }) {
+export function SyllabusLink({ url }: { url: string }) {
   const [hint, setHint] = useState(false);
 
   return (
     <>
       <a
-        className={compact ? 'link-btn syllabus-link' : 'syllabus-btn'}
+        className="syllabus-btn"
         href={url}
         target="_blank"
         rel="noopener noreferrer"
@@ -51,7 +51,7 @@ export function SyllabusLink({ url, compact }: { url: string; compact?: boolean 
           else setHint(true);
         }}
       >
-        {compact ? '계획서' : '수업계획서'}
+        수업계획서
       </a>
       {hint && (
         <SyllabusHint
@@ -80,7 +80,10 @@ function SyllabusHint({ onClose, onOpen }: { onClose: () => void; onOpen: () => 
     <dialog
       ref={ref}
       className="dialog syllabus-hint"
-      onClose={onClose}
+      onClose={(e) => {
+        e.stopPropagation(); // 과목 정보 창 안에서 열렸을 때 그 창까지 닫히지 않게
+        onClose();
+      }}
       onClick={(e) => {
         e.stopPropagation();
         if (e.target === ref.current) ref.current?.close(); // 바깥(배경) 클릭

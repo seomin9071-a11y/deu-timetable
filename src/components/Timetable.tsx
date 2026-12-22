@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from 'react';
 import type { Course, PlannedCourse } from '../types';
 import { DAY_LABELS, fmtCredits, fmtMin, formatSlot, periodAt, periodRowEnd, periodStart } from '../lib/time';
 import { courseColor } from '../lib/color';
@@ -11,9 +12,24 @@ interface Props {
   preview: Course | null;
   previewConflict: boolean;
   onRemove: (key: string) => void;
+  /** 과목을 눌렀을 때 (과목 정보·수업계획서 창) */
+  onOpen: (key: string) => void;
 }
 
-export function Timetable({ courses, preview, previewConflict, onRemove }: Props) {
+/** 과목 칸을 누르거나 Enter로 여는 공통 속성 */
+const openProps = (c: PlannedCourse, onOpen: (key: string) => void) => ({
+  role: 'button',
+  tabIndex: 0,
+  'aria-label': `${c.name} 정보 보기`,
+  onClick: () => onOpen(c.key),
+  onKeyDown: (e: KeyboardEvent) => {
+    if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    onOpen(c.key);
+  },
+});
+
+export function Timetable({ courses, preview, previewConflict, onRemove, onOpen }: Props) {
   const allSlots = [...courses, ...(preview ? [preview] : [])].flatMap((c) => c.slots);
   const first = Math.min(DEFAULT_FIRST, ...allSlots.map((s) => periodAt(s.start)));
   const last = Math.max(DEFAULT_LAST, ...allSlots.map((s) => periodAt(s.end - 1)));
@@ -61,14 +77,20 @@ export function Timetable({ courses, preview, previewConflict, onRemove }: Props
                     <div
                       key={`${c.key}-${i}`}
                       className="tt-block"
-                      tabIndex={0}
+                      {...openProps(c, onOpen)}
                       style={{ top: top(s.start), height: h, background: col.bg, borderColor: col.border, color: col.text }}
-                      title={`${c.name} · ${formatSlot(s)}${s.room ? ` · ${s.room}` : ''}`}
+                      title={`${c.name} · ${formatSlot(s)}${s.room ? ` · ${s.room}` : ''} · 누르면 수업계획서`}
                     >
                       <div className="tt-block-name">{c.name}</div>
                       {h > 40 && s.room && <div className="tt-block-sub">{s.room}</div>}
                       {h > 58 && c.professor && <div className="tt-block-sub tt-block-prof">{c.professor}</div>}
-                      <button className="tt-remove" onClick={() => onRemove(c.key)} aria-label={`${c.name} 빼기`}>
+                      <button
+                        className="tt-remove"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onRemove(c.key);
+                        }}
+                        aria-label={`${c.name} 빼기`}>
                         ×
                       </button>
                     </div>
@@ -89,7 +111,7 @@ export function Timetable({ courses, preview, previewConflict, onRemove }: Props
           </div>
         ))}
       </div>
-      <OffGrid courses={courses.filter((c) => c.slots.length === 0)} onRemove={onRemove} />
+      <OffGrid courses={courses.filter((c) => c.slots.length === 0)} onRemove={onRemove} onOpen={onOpen} />
     </div>
   );
 }
@@ -98,7 +120,7 @@ const offGridTag = (c: PlannedCourse) =>
   c.online ? '사이버' : c.source === 'curriculum' ? '분반 미정' : c.source === 'manual' ? '직접 입력' : '시간 미정';
 
 /** 시간표 칸에 들어가지 않는 과목 (사이버강좌, 시간 미정, 교육과정에서 담은 과목) */
-function OffGrid({ courses, onRemove }: { courses: PlannedCourse[]; onRemove: (key: string) => void }) {
+function OffGrid({ courses, onRemove, onOpen }: Pick<Props, 'courses' | 'onRemove' | 'onOpen'>) {
   return (
     <div className="tt-offgrid">
       <div className="tt-offgrid-label">
@@ -115,7 +137,7 @@ function OffGrid({ courses, onRemove }: { courses: PlannedCourse[]; onRemove: (k
               <div
                 key={c.key}
                 className="tt-offgrid-item"
-                tabIndex={0}
+                {...openProps(c, onOpen)}
                 style={{ background: col.bg, borderColor: col.border, color: col.text }}
                 title={`${c.name}${c.professor ? ` · ${c.professor}` : ''}`}
               >
@@ -124,7 +146,13 @@ function OffGrid({ courses, onRemove }: { courses: PlannedCourse[]; onRemove: (k
                 <span className="tt-block-sub">
                   {fmtCredits(c.credits)}학점{c.professor ? ` · ${c.professor}` : ''}
                 </span>
-                <button className="tt-remove" onClick={() => onRemove(c.key)} aria-label={`${c.name} 빼기`}>
+                <button
+                  className="tt-remove"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemove(c.key);
+                  }}
+                  aria-label={`${c.name} 빼기`}>
                   ×
                 </button>
               </div>

@@ -42,7 +42,8 @@
    "category": "COMMON",
    "year": 1,
    "term": null,
-   "note": "인공지능학과 1학기 / 자유전공 2학기"
+   "homeTerm": 1,
+   "note": "소프트웨어융합대학은 1학기 (다른 단과대학은 2학기)"
   },
   {
    "code": "100030",
@@ -51,7 +52,8 @@
    "category": "COMMON",
    "year": 1,
    "term": null,
-   "note": "인공지능학과 2학기 / 자유전공 1학기"
+   "homeTerm": 2,
+   "note": "소프트웨어융합대학은 2학기 (다른 단과대학은 1학기)"
   },
   {
    "code": "100167",
@@ -60,7 +62,8 @@
    "category": "COMMON",
    "year": 1,
    "term": null,
-   "note": "인공지능학과 1학기 / 자유전공 2학기"
+   "homeTerm": 1,
+   "note": "소프트웨어융합대학은 1학기 (다른 단과대학은 2학기)"
   },
   {
    "code": "100166",
@@ -69,7 +72,8 @@
    "category": "COMMON",
    "year": 1,
    "term": null,
-   "note": "인공지능학과 2학기 / 자유전공 1학기"
+   "homeTerm": 2,
+   "note": "소프트웨어융합대학은 2학기 (다른 단과대학은 1학기)"
   },
   {
    "code": "100158",

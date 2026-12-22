@@ -75,6 +75,8 @@ export interface CurriculumCourse {
   category: string;
   year?: number;
   term?: 1 | 2 | null; // null = 1·2학기 모두
+  /** 두 학기 모두 열리지만 우리 단과대학(소프트웨어융합대학)이 듣는 학기 (예: 기본영어는 1학기) */
+  homeTerm?: 1 | 2;
   area?: string;
   dept?: string;
   note?: string;

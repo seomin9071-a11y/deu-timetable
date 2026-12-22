@@ -7,14 +7,13 @@ import {
   CATEGORY_ORDER,
   CURRICULUM,
   curriculumToCourse,
-  findCurriculumCourse,
   findRequirement,
   findSemester,
 } from '../data';
 import { useSessionState } from '../lib/useSessionState';
 import { useStore } from '../store';
 import { AdviceFlags } from './AdviceFlags';
-import { checkCourse } from '../lib/check';
+import { checkCourse, isOffTerm } from '../lib/check';
 import { DAY_LABELS, buildingsOf, fmtCredits, formatSlots, roomsOf } from '../lib/time';
 import { courseColor } from '../lib/color';
 import { CategoryBadge } from './CategoryBadge';
@@ -37,8 +36,6 @@ const GENERAL_DEPT = '교양';
 const GE_CATEGORIES = new Set(['COMMON', 'SERIES', 'BALANCE', 'AUTO']);
 /** 학기 필터: AUTO = 지금 보는 학기와 같은 학기 과목, OTHER = 반대 학기 과목 */
 type TermPick = 'AUTO' | 'OTHER' | 'ALL';
-/** 편람 권장 개설학기 (없으면 null: 계열·균형·자율교양 등은 학기 구분이 없음) */
-const termOf = (c: Course) => findCurriculumCourse(c.code)?.term ?? null;
 /** 영역 필터를 보여 줄 이수구분 */
 const AREA_CATEGORIES = new Set(['BALANCE', 'SERIES']);
 /** 건물 필터: 강의실이 없는 과목(사이버·시간 미정) */
@@ -60,10 +57,11 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
   const [areaPick, setArea] = useSessionState('area', 'ALL');
   const [buildingPick, setBuilding] = useSessionState('building', 'ALL');
   const [hideBlocked, setHideBlocked] = useSessionState('hideBlocked', false);
+  const [hideTaken, setHideTaken] = useSessionState('hideTaken', true);
   const axCodes = useMemo(() => new Set(findRequirement(requirementId).axMicrodegree?.codes ?? []), [requirementId]);
   const countRules = useMemo(() => {
     const r = findRequirement(requirementId);
-    return { onePerYear: r.onePerYear, onePerSemester: r.onePerSemester, yearGated: r.yearGated };
+    return { onePerYear: r.onePerYear, onePerSemester: r.onePerSemester, yearGated: r.yearGated, requiredCourses: r.requiredCourses };
   }, [requirementId]);
 
   const effectiveSource: Source = source === 'catalog' && !catalog ? 'curriculum' : source;
@@ -99,16 +97,32 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
   const dept = deptPick === 'ALL' || deptGroups.includes(deptPick) ? deptPick : 'ALL';
   const otherTerm = sem.term === 1 ? 2 : 1;
   // 계절학기는 학기 구분 없이 전체
-  const wantTerm = sem.seasonal || termPick === 'ALL' ? null : termPick === 'AUTO' ? sem.term : otherTerm;
+  const wantTerm: 1 | 2 | null = sem.seasonal || termPick === 'ALL' ? null : termPick === 'AUTO' ? (sem.term as 1 | 2) : otherTerm;
 
-  const items = useMemo(() => {
+  const filtered =
+    q.trim() !== '' ||
+    [cat, year, day, dept, area, building].some((v) => v !== 'ALL') ||
+    (!sem.seasonal && termPick !== 'AUTO') ||
+    hideBlocked ||
+    !hideTaken;
+  const resetFilters = () => {
+    setQ('');
+    setCat('ALL');
+    setYear('ALL');
+    setDay('ALL');
+    setDept('ALL');
+    setTermPick('AUTO');
+    setArea('ALL');
+    setBuilding('ALL');
+    setHideBlocked(false);
+    setHideTaken(true);
+  };
+
+  const { items, takenCount } = useMemo(() => {
     const query = q.trim().toLowerCase();
-    return baseCourses
+    const matched = baseCourses
       .filter((c) => {
-        if (wantTerm != null) {
-          const t = termOf(c);
-          if (t != null && t !== wantTerm) return false;
-        }
+        if (wantTerm != null && isOffTerm(c.code, wantTerm, sem.key, semesters)) return false;
         if (cat !== 'ALL' && c.category !== cat) return false;
         if (area !== 'ALL' && c.area !== area) return false;
         if (year !== 'ALL') {
@@ -128,14 +142,18 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
           return false;
         return true;
       })
-      .map((c) => ({ c, chk: checkCourse(c, sem.key, semesters, countRules) }))
-      // 숨기기: 시간이 겹치거나 같은 과목이 이미 이 학기에 있거나, 이수 완료 학기에서 이미 들은 과목,
+      .map((c) => ({ c, chk: checkCourse(c, sem.key, semesters, countRules) }));
+    // 이미 들은 과목(이수 완료했거나 앞 학기에 담은 과목)은 기본으로 숨겨요. 재수강하려면 체크를 풀면 돼요
+    const isTaken = ({ chk }: (typeof matched)[number]) => chk.taken && !chk.added;
+    const list = matched
+      .filter((x) => !hideTaken || !isTaken(x))
+      // 숨기기: 시간이 겹치거나 같은 과목이 이미 이 학기에 있거나,
       // 과목 수 제한(자율교양 1년 1과목, 계열·균형교양 학기당 1과목)에 걸린 경우
       .filter(
         ({ chk }) =>
           !hideBlocked ||
           chk.added ||
-          (!chk.conflicts.length && !chk.otherSection && !chk.completedIn.length && !chk.countLimit && !chk.tooEarly),
+          (!chk.conflicts.length && !chk.otherSection && !chk.countLimit && !chk.tooEarly),
       )
       .sort(
         (a, b) =>
@@ -145,7 +163,8 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
           a.c.name.localeCompare(b.c.name, 'ko') ||
           a.c.section.localeCompare(b.c.section),
       );
-  }, [effectiveSource, baseCourses, wantTerm, sem, q, cat, area, year, day, dept, building, hideBlocked, semesters, countRules]);
+    return { items: list, takenCount: new Set(matched.filter(isTaken).map((x) => x.c.code)).size };
+  }, [effectiveSource, baseCourses, wantTerm, sem, q, cat, area, year, day, dept, building, hideBlocked, hideTaken, semesters, countRules]);
 
   const shown = items.slice(0, 300);
 
@@ -262,14 +281,25 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
             )}
           </div>
         )}
-        <label className="toggle small">
-          <input type="checkbox" checked={hideBlocked} onChange={(e) => setHideBlocked(e.target.checked)} />
-          <span>담을 수 없거나 이미 들은 과목 숨기기</span>
-        </label>
+        <div className="filter-toggles">
+          <label className="toggle small" title="이수 완료했거나 앞 학기에 담은 과목이에요. 재수강할 때는 체크를 푸세요.">
+            <input type="checkbox" checked={hideTaken} onChange={(e) => setHideTaken(e.target.checked)} />
+            <span>이미 들은 과목 숨기기{hideTaken && takenCount > 0 ? ` (${takenCount})` : ''}</span>
+          </label>
+          <label className="toggle small" title="시간이 겹치거나 과목 수 제한에 걸린 과목이에요.">
+            <input type="checkbox" checked={hideBlocked} onChange={(e) => setHideBlocked(e.target.checked)} />
+            <span>담을 수 없는 과목 숨기기</span>
+          </label>
+        </div>
       </div>
 
       <div className="list-meta">
-        {items.length}개 과목{items.length > shown.length ? ` · 상위 ${shown.length}개 표시 (검색으로 좁혀 보세요)` : ''}
+        <span>
+          {items.length}개 과목{items.length > shown.length ? ` · 상위 ${shown.length}개 표시 (검색으로 좁혀 보세요)` : ''}
+        </span>
+        <button className="filter-reset" disabled={!filtered} onClick={resetFilters}>
+          ↺ 필터 초기화
+        </button>
       </div>
       <ul className="course-list">
         {shown.map(({ c, chk }) => {
@@ -360,7 +390,11 @@ export function CoursePanel({ catalog, catalogEstimated, sem, semesters, onAdd, 
             </li>
           );
         })}
-        {items.length === 0 && <li className="empty">조건에 맞는 과목이 없어요.</li>}
+        {items.length === 0 && (
+          <li className="empty">
+            {hideTaken && takenCount > 0 ? '이미 들은 과목만 있어서 숨겼어요.' : '조건에 맞는 과목이 없어요.'}
+          </li>
+        )}
       </ul>
     </div>
   );

@@ -17,6 +17,7 @@ import { ManualCourseDialog } from './components/ManualCourseDialog';
 import { VariantTabs } from './components/VariantTabs';
 import { MobileNav } from './components/MobileNav';
 import { RecommendDialog } from './components/RecommendDialog';
+import { CourseDetailDialog } from './components/CourseDetailDialog';
 import { MicrodegreeDialog } from './components/MicrodegreeDialog';
 
 type Toast = { msg: string; kind: 'info' | 'error'; id: number };
@@ -59,6 +60,9 @@ export default function App() {
   const [manualOpen, setManualOpen] = useState(false);
   const [recOpen, setRecOpen] = useState(false);
   const [mdOpen, setMdOpen] = useState(false);
+  /** 시간표에서 눌러서 정보를 보고 있는 과목 */
+  const [detailKey, setDetailKey] = useState<string | null>(null);
+  const detail = plan.courses.find((c) => c.key === detailKey);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<number>(undefined);
 
@@ -226,7 +230,7 @@ export default function App() {
 
           {plan.status === 'planned' && <VariantTabs semKey={sem.key} plan={plan} notify={notify} />}
 
-          <Timetable courses={plan.courses} preview={preview} previewConflict={previewConflict} onRemove={handleRemove} />
+          <Timetable courses={plan.courses} preview={preview} previewConflict={previewConflict} onRemove={handleRemove} onOpen={setDetailKey} />
 
           <SemesterCourseList
             courses={plan.courses}
@@ -276,6 +280,17 @@ export default function App() {
           notify(`추천 과목 ${courses.length}개(${fmtCredits(credits)}학점)를 ${asNew ? '새 안에' : '지금 안에'} 담았어요.`);
         }}
       />
+
+      {detail && (
+        <CourseDetailDialog
+          course={detail}
+          onClose={() => setDetailKey(null)}
+          onRemove={(key) => {
+            setDetailKey(null);
+            handleRemove(key);
+          }}
+        />
+      )}
 
       <MicrodegreeDialog
         open={mdOpen}

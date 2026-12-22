@@ -140,7 +140,7 @@ export function SemesterCourseList({
                     </td>
                   )}
                   <td className="num row-actions">
-                    {syllabus && <SyllabusLink url={syllabus} compact />}
+                    {syllabus && <SyllabusLink url={syllabus} />}
                     <button className="link-btn" onClick={() => onRemove(c.key)}>
                       빼기
                     </button>
